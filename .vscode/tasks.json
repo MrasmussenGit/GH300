@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "StudyDesk: build",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}\\src\\StudyDesk"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "StudyDesk: run",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["run", "--project", "${workspaceFolder}\\src\\StudyDesk"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "StudyDesk: smoke test",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\scripts\\Smoke-Test.ps1"],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

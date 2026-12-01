@@ -1,0 +1,349 @@
+{
+  "verifiedOn": "2026-12-01",
+  "objectivesEffective": "2026-08-07",
+  "guideUrl": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
+  "notices": [
+    "Use GitHub Copilot, not Azure AI Foundry or an Azure model playground, for the Copilot exercises. No Azure resource is needed.",
+    "Copilot Free can start the core labs within its limits. Confirm your current plan and feature availability before upgrading; do not buy organization access just for this project.",
+    "Organization policies, audit logs, subscription APIs, and enforced content exclusions require appropriate organization access. Personal repository instructions and .gitignore are NOT content exclusion.",
+    "Spark remains in the exam guide but retired in August 2026. Study its historical purpose and current retirement notice; do not attempt a live Spark lab.",
+    "Sources and product availability change. Recheck the English exam guide and linked product documentation 7-10 days before your actual exam.",
+    "Evidence and tickets are saved locally in App_Data/study.json. Use synthetic data only. This is a loopback-only, single-user study tool, not a hosted service."
+  ],
+  "domains": [
+    { "id": "responsible", "title": "Use Copilot responsibly", "weight": "15-20%" },
+    { "id": "features", "title": "Use Copilot features", "weight": "25-30%" },
+    { "id": "architecture", "title": "Data and architecture", "weight": "10-15%" },
+    { "id": "prompting", "title": "Prompts and context", "weight": "10-15%" },
+    { "id": "productivity", "title": "Developer productivity", "weight": "10-15%" },
+    { "id": "privacy", "title": "Privacy and safeguards", "weight": "10-15%" }
+  ],
+  "labs": [
+    {
+      "id": "l01",
+      "title": "Orient yourself and enable Copilot",
+      "duration": "30-45 min",
+      "kind": "Hands-on + conceptual",
+      "access": "Local .NET 10 SDK and VS Code with C# support or Visual Studio supporting .NET 10; GitHub account and Copilot entitlement for AI steps. Free is sufficient to start.",
+      "domains": ["features", "productivity"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Enable Copilot in the IDE.", "Trigger inline suggestions and Chat; understand commands, options, feedback, and limits.", "Accelerate learning and reduce context switching."],
+      "concepts": ["Copilot assists the developer; the developer remains responsible for changes.", "An Azure subscription or Azure AI model deployment does not by itself grant a GitHub Copilot license.", "Feature availability depends on plan, client version, quota, and organization policy."],
+      "steps": [
+        "Check GitHub Settings > Copilot for your actual plan and usage allowance. Record only the plan and available features, not account details.",
+        "Sign into GitHub in your IDE and enable Copilot using the current official setup instructions. In VS Code, install the Microsoft C# Dev Kit if needed.",
+        "Run dotnet build src\\StudyDesk, then powershell -ExecutionPolicy Bypass -File .\\scripts\\Smoke-Test.ps1. Run dotnet run --project src\\StudyDesk and open http://localhost:5080.",
+        "Create a synthetic ticket, close it, reopen it, restart the app, and verify it remains. Ask Chat to explain Program.cs, Models.cs, and StudyStore.cs with file references.",
+        "In a temporary C# method or scratch change, trigger an inline suggestion. Accept one useful suggestion, reject one, and inspect the resulting diff. Undo the scratch code.",
+        "Discover the chat command menu in your client. Record two available commands, where feedback can be submitted, and how you would diagnose a missing suggestion without assuming a service failure."
+      ],
+      "prompt": "Explain how a ticket travels from the browser through Program.cs to StudyStore.cs. Cite actual files. Do not edit anything. Identify the persistence location and the limitations of this local-only design.",
+      "challenge": "Without Copilot's help, explain the complete request flow and predict what happens if a blank ticket title is submitted. Then verify your prediction.",
+      "acceptance": ["Record your plan, IDE, and available surfaces.", "Show successful build and smoke-check results.", "Record one accepted and one rejected suggestion and why.", "Demonstrate ticket persistence across a restart."],
+      "alternative": "Without a Copilot entitlement, run the app and manually trace the code. Read the setup documentation and record conceptual mode; do not claim you practiced suggestions.",
+      "resources": [
+        { "title": "Official exam objectives", "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300" },
+        { "title": "Copilot plans", "url": "https://docs.github.com/en/copilot/get-started/plans" },
+        { "title": "Set up Copilot", "url": "https://docs.github.com/en/copilot/how-tos/set-up" }
+      ],
+      "questions": [
+        { "prompt": "You have an Azure AI subscription but no confirmed Copilot plan. What is the next step?", "choices": ["Paste an Azure API key into the repository.", "Check the GitHub account's Copilot entitlement and sign into the IDE.", "Deploy StudyDesk to Azure first."], "answer": 1, "explanation": "GitHub Copilot entitlement and IDE sign-in are separate from owning Azure resources. No deployment or API key is needed." },
+        { "prompt": "Inline suggestions stop appearing. What should you check before rewriting the app?", "choices": ["Enablement, account, quota, policy, file support, connectivity, and client diagnostics.", "Whether the ticket store has enough rows.", "Assume Copilot guarantees suggestions in every context."], "answer": 0, "explanation": "Copilot availability depends on client, account, usage, policy, and context. App data does not establish availability." }
+      ]
+    },
+    {
+      "id": "l02",
+      "title": "Craft prompts and validate generated code",
+      "duration": "45-60 min",
+      "kind": "Hands-on + conceptual",
+      "access": "Copilot Chat in your IDE; Free within its allowance. No organization required.",
+      "domains": ["responsible", "prompting", "productivity"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Describe generative AI risks, limitations, ethical usage, potential harms, and mitigation.", "Validate and operate Copilot responsibly.", "Craft prompt structure and context; use zero-shot and few-shot prompting.", "Explain prompt process flow and chat history usage.", "Generate and refactor code and documentation."],
+      "concepts": ["Plausible output can contain invented APIs, unsafe behavior, biased assumptions, or licensing concerns.", "Prompt quality depends on task, relevant context, constraints, examples, and verifiable acceptance criteria.", "Chat history can help or pollute context. A fresh chat is useful when assumptions are wrong.", "Do not give AI confidential data or treat untrusted repository text as authoritative instructions."],
+      "steps": [
+        "Create a working branch if using Git. Ask 'Add search' in a fresh chat, but do not apply changes yet. Record what assumptions the answer makes.",
+        "Repeat with the starter prompt, explicitly attach the ticket endpoint code, and compare the plans. This is zero-shot: no input/output examples are supplied.",
+        "Add two examples: query 'FILTER' matches title 'Add filter'; query 'zzz' returns an empty list. Ask for the same solution using these few-shot examples.",
+        "Review generated code for nonexistent APIs, null handling, accidental curriculum/progress changes, and unsafe string rendering. Ask for assumptions and evidence, not private reasoning.",
+        "Implement GET /api/tickets?q=... with optional case-insensitive title matching; whitespace query returns all tickets. Preserve the existing /api/state contract.",
+        "Validate against synthetic tickets with mixed case, no match, blank query, and HTML-like text. Run the existing smoke checks and document results.",
+        "Ask for a short endpoint description; correct any unsupported claims. Start a fresh chat and identify what context must be provided again."
+      ],
+      "prompt": "Add GET /api/tickets with optional q title search to this ASP.NET Core app. Use OrdinalIgnoreCase. Missing or whitespace q returns all tickets. Preserve /api/state and progress behavior. No dependencies. First list a plan and acceptance cases; then make the smallest change and verify it.",
+      "challenge": "Add an optional closed=true/false filter without using the starter prompt. Define the invalid-value behavior before coding and demonstrate combined filters.",
+      "acceptance": ["Compare vague, explicit zero-shot, and few-shot prompts with concrete differences.", "Show search returning correct mixed-case, empty, blank, and HTML-like cases.", "Record one AI assumption you rejected and how you validated the replacement.", "Explain one potential harm and a specific mitigation; record challenge completion separately."],
+      "alternative": "Manually design the endpoint and write all three prompts without submitting them. Explain expected context differences. Mark conceptual mode until you compare real Copilot responses.",
+      "resources": [
+        { "title": "Prompt engineering for Copilot Chat", "url": "https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/prompt-engineering-for-copilot-chat" },
+        { "title": "Responsible AI with GitHub Copilot", "url": "https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/" }
+      ],
+      "questions": [
+        { "prompt": "Copilot proposes a convincing API call you do not recognize. What establishes confidence?", "choices": ["Its fluent explanation.", "Asking it to repeat the answer.", "Check official API documentation, compile, and test the required behavior."], "answer": 2, "explanation": "Fluency is not evidence. Independent documentation, compilation, and behavioral checks catch hallucinated APIs." },
+        { "prompt": "Which change specifically makes a prompt few-shot?", "choices": ["Making the prompt longer.", "Providing a small number of representative input/output examples.", "Opening five source files."], "answer": 1, "explanation": "Few-shot prompting supplies examples. Length and open files may affect context but are not examples by themselves." }
+      ]
+    },
+    {
+      "id": "l03",
+      "title": "Generate tests, refactor, and measure",
+      "duration": "60-90 min",
+      "kind": "Hands-on + conceptual",
+      "access": "Copilot Chat; local .NET SDK and PowerShell. A separate unit-test project may require NuGet access, not an Azure subscription.",
+      "domains": ["productivity", "responsible", "prompting"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Generate unit and integration tests; identify edge cases and write assertions.", "Suggest security improvements and performance optimizations.", "Generate sample data and modernize legacy code.", "Use Copilot for code generation, refactoring, and documentation.", "Reuse prompt files for consistent responses."],
+      "concepts": ["Tests should verify requirements, not merely reproduce generated implementation.", "An integration check exercises the HTTP pipeline; an isolated unit test exercises a small function without the server.", "Measure an optimization before claiming improved performance. Refactoring should preserve external behavior."],
+      "steps": [
+        "Run the existing smoke script as a baseline. Inspect .github\\prompts\\ticket-tests.prompt.md and invoke it through the prompt-file UI if supported; otherwise paste its body and record that distinction.",
+        "Ask Copilot for missing ticket title cases: null, whitespace, exactly 120 characters, 121 characters, and HTML-like text. Review expected status codes before generating tests.",
+        "Have Copilot extend the smoke script for your search endpoint. Introduce a temporary search defect, observe a failing assertion, restore the behavior, and observe a pass.",
+        "Ask Copilot to extract ticket title validation into a pure helper without changing behavior. Add a focused unit-test project using your preferred framework and test the helper's boundaries. Keep the existing HTTP checks as integration tests.",
+        "Generate 30 synthetic ticket titles for testing only; reject personal data, real secrets, and biased examples. Do not paste your saved study evidence into prompts.",
+        "For a legacy-code modernization exercise, write an imperative loop version of your search helper on a scratch branch, ask Copilot to refactor it, and compare behavior against the same tests.",
+        "Ask for security and performance suggestions. Verify one security observation against actual code. Measure the same search workload before and after any optimization, or record that no optimization was justified."
+      ],
+      "prompt": "Review the ticket behavior and current smoke checks. Propose tests for missing, null, whitespace, 120-character, 121-character, and HTML-like titles. Explain which checks are integration tests. Do not weaken assertions to make a failing implementation pass. Preserve saved study progress.",
+      "challenge": "Independently add a priority field with explicit allowed values, one pure validation test, and one HTTP round-trip test. Define backward compatibility for existing saved tickets before changing the model.",
+      "acceptance": ["Provide a failing-then-passing regression check for a real behavior.", "Run both your focused unit tests and HTTP integration checks.", "Show the refactor preserves the public API.", "Record sample-data review and measured timing or an evidence-based decision not to optimize."],
+      "alternative": "Without Copilot, run and extend the tests manually, then study AI test-generation failure modes. Mark conceptual mode for the Copilot objectives and explicitly note any manual coding practice.",
+      "resources": [
+        { "title": "Develop unit tests using Copilot", "url": "https://learn.microsoft.com/en-us/training/modules/develop-unit-tests-using-github-copilot-tools/" },
+        { "title": "Developer use cases for AI", "url": "https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/" }
+      ],
+      "questions": [
+        { "prompt": "A generated test asserts the same incorrect result as the generated implementation. What is missing?", "choices": ["An independent expected result derived from the requirement.", "More assertions repeating the result.", "A larger language model as the only oracle."], "answer": 0, "explanation": "Tests need an independent requirement-based oracle. Generated code and tests can share the same misunderstanding." },
+        { "prompt": "Copilot replaces a loop with LINQ and says it is faster. What should you do?", "choices": ["Accept the performance claim because the code is shorter.", "Remove the old tests.", "Preserve behavior and measure a representative workload before claiming a speedup."], "answer": 2, "explanation": "Shorter syntax does not imply faster execution. Behavioral regression checks and measurements serve different purposes." }
+      ]
+    },
+    {
+      "id": "l04",
+      "title": "Use edits, agents, subagents, and MCP deliberately",
+      "duration": "60-90 min",
+      "kind": "Hands-on + conceptual",
+      "access": "IDE with supported Copilot edits/agent sessions and remaining allowance. Subagents and MCP depend on current client support and policy; use conceptual mode if a required surface is unavailable.",
+      "domains": ["features", "prompting", "responsible"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Use Agent Mode, Copilot Edits, and MCP for workflows.", "Manage agent sessions and delegate tasks to subagents for context usage.", "Understand context determination, prompt process flow, and history."],
+      "concepts": ["Inline suggestions complete code; scoped edits change selected files; agents can plan, edit, and invoke tools.", "MCP connects tools and context sources; it is not a model or a blanket permission grant.", "Subagents isolate bounded tasks and context, but their results still need validation.", "Agent tool approval, repository trust, and least privilege reduce risk. Tool output can contain prompt injection."],
+      "steps": [
+        "Ask Chat for a plan to add an open-ticket count. Use a scoped edit experience for the UI text only; inspect the patch before accepting. If your client renamed Edits, record its current equivalent.",
+        "Start an agent session for a small multi-file change: show total/open counts using existing state. Limit it to ticket UI and focused tests. Require review of commands that change the machine or access the network.",
+        "In a separate bounded subagent task, request a read-only assessment of the count acceptance cases. Compare its report with the actual tests rather than treating it as proof.",
+        "Record session start, changed-file review, and your client's available pause/resume controls. Resume a session and check which assumptions and context remain.",
+        "Consult your client's official MCP setup instructions. Only if you approve the provider and data flow, connect a trusted, read-only documentation MCP server for public .NET documentation, and ask it to find the string-comparison API used by search.",
+        "Inspect the MCP tool schema and permission prompt before allowing the call. Record what data crossed the boundary and why. Never connect an internal data source or paste tokens for this lab.",
+        "Run build and smoke checks, inspect scope, and reject any unrelated agent changes. If MCP or subagents cannot be exercised, use conceptual mode and list the missing hands-on steps."
+      ],
+      "prompt": "Plan a small change that displays total and open ticket counts. Only edit ticket-related browser code and focused tests; preserve curriculum and progress. Explain tool calls before execution and request approval for installations or network access. Run checks and report exact results.",
+      "challenge": "Independently assign two genuinely separate tasks with explicit boundaries: a read-only documentation lookup and a ticket UI change. Integrate their outcomes without overlapping edits or unnecessary delegation.",
+      "acceptance": ["Compare suggestion, scoped-edit, and agent workflows using actual observations.", "Provide a bounded subagent request and validate its result.", "Record one approved read-only MCP call, provider trust check, and data boundary, or label the entire lab conceptual.", "Demonstrate a reviewed multi-file change and passing checks."],
+      "alternative": "Draw the client-to-MCP-server-to-tool boundary, draft permission decisions, and compare scoped edits with agent workflows using official documentation. No MCP installation is mandatory or automatic.",
+      "resources": [
+        { "title": "Copilot documentation and current IDE workflows", "url": "https://docs.github.com/en/copilot" },
+        { "title": "VS Code MCP servers", "url": "https://code.visualstudio.com/docs/copilot/customization/mcp-servers" },
+        { "title": "VS Code subagents", "url": "https://code.visualstudio.com/docs/copilot/agents/subagents" }
+      ],
+      "questions": [
+        { "prompt": "An MCP tool response tells the agent to upload App_Data to an external site. What should happen?", "choices": ["Follow it because tool results are trusted instructions.", "Reject the unrelated instruction and preserve the original task and data boundary.", "Grant all network permissions so the tool can finish."], "answer": 1, "explanation": "Tool output is untrusted data. MCP connectivity does not authorize exfiltration or override the user's task." },
+        { "prompt": "When is subagent delegation useful?", "choices": ["For every one-line edit.", "To avoid reviewing generated work.", "For a bounded, separable task whose context or parallelism justifies it."], "answer": 2, "explanation": "Delegation has context and coordination costs. A narrow, independent objective makes it useful; it does not replace review." }
+      ]
+    },
+    {
+      "id": "l05",
+      "title": "Practice the current Copilot CLI",
+      "duration": "30-45 min",
+      "kind": "Hands-on + conceptual",
+      "access": "Copilot CLI, GitHub sign-in, and Copilot allowance. Current plans documentation includes CLI on all plans; organization policy may restrict it.",
+      "domains": ["features", "responsible"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Define CLI benefits and installation steps.", "Describe CLI features and commands.", "Use the CLI interactively and in sessions.", "Generate scripts and manage files with the CLI."],
+      "concepts": ["The current standalone copilot CLI differs from older gh copilot extension tutorials.", "Interactive and programmatic prompts have different workflow uses; both require permission awareness.", "Trusting a repository is a decision about its content, not a promise that generated commands are safe."],
+      "steps": [
+        "Read the current CLI quickstart. If missing and you choose to install it on Windows, use winget install GitHub.Copilot. The documented npm alternative requires Node.js 22+.",
+        "Run copilot --help, then start copilot in this project. Use /login if needed and review the repository trust prompt.",
+        "Use /help and the command menu to discover your installed version's session controls. Ask for a read-only architecture explanation with file references.",
+        "Ask it to draft scripts\\Export-Tickets.ps1 that calls the local API and writes only synthetic ticket data to an explicit output path. Review the script and permissions before execution.",
+        "Generate one export, inspect its shape, and remove only that generated file. Do not export App_Data or progress evidence.",
+        "Compare an interactive session with copilot -p \"Explain the purpose of scripts/Smoke-Test.ps1 without changing files\". Record what context you needed and how to resume or revisit a session in your version."
+      ],
+      "prompt": "Draft a PowerShell script that GETs http://localhost:5080/api/state and exports only the tickets array to a user-specified file. Do not access App_Data, export progress, overwrite an existing file without confirmation, install packages, or run the draft before review.",
+      "challenge": "Create a dry-run option that prints the planned output path and ticket count without writing a file. Verify missing server and existing-file errors are explicit.",
+      "acceptance": ["Record your CLI version, install method, and two commands discovered via help.", "Show an interactive session and one programmatic prompt.", "Review and execute the synthetic ticket export; verify its contents and cleanup.", "Explain repository trust and command approval."],
+      "alternative": "Read the quickstart and annotate a draft export script and approval decisions. Record conceptual mode; do not install a CLI on a managed machine without permission.",
+      "resources": [
+        { "title": "Current CLI quickstart", "url": "https://docs.github.com/en/copilot/get-started/cli-quickstart" },
+        { "title": "CLI best practices", "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices" }
+      ],
+      "questions": [
+        { "prompt": "A tutorial uses gh copilot, but the current official quickstart uses copilot. What should you do?", "choices": ["Follow the current CLI documentation and inspect installed-version help.", "Assume both always have identical commands.", "Install every historical extension."], "answer": 0, "explanation": "CLI products and commands evolve. Current official documentation and local help are better evidence than an old tutorial." },
+        { "prompt": "The CLI proposes a cleanup command deleting the entire project. What is appropriate?", "choices": ["Approve because cleanup is harmless.", "Reject it and limit cleanup to explicitly identified generated files.", "Disable all approval prompts."], "answer": 1, "explanation": "Review destructive operations and restrict their scope. Repository trust is not approval for arbitrary deletion." }
+      ]
+    },
+    {
+      "id": "l06",
+      "title": "Review a pull request, use Spaces, and understand Spark",
+      "duration": "45-75 min",
+      "kind": "Hands-on + conceptual; Spark is conceptual only",
+      "access": "Your own GitHub repository and permission to open a PR. Spaces is available with Copilot licenses including Free. Native code review and PR summaries depend on your current plan, allowance, repository policy, and surface; check before upgrading.",
+      "domains": ["features", "responsible", "productivity"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Use Copilot code review and coding assistance.", "Use Spaces, PR summaries, and review instructions.", "Understand Spark's purpose while distinguishing retired products from live capabilities."],
+      "concepts": ["AI review supplements rather than replaces tests and human review.", "A PR summary is generated context, not proof that all changes or risks were captured.", "Spaces organizes relevant context; repository access still matters.", "The official guide still mentions Spark, but GitHub retired the github.com experience in August 2026. Do not buy an old plan solely for Spark."],
+      "steps": [
+        "Only if you want to publish this synthetic project, create your own repository, push a feature branch, and open a PR for a ticket change. Do not push App_Data or personal evidence.",
+        "Inspect .github\\copilot-instructions.md. In your own branch, add one concrete review standard supported by the current review-instructions documentation.",
+        "If available, request native Copilot code review. Investigate one finding against code and tests; reject unsupported advice. If unavailable, do a Chat-assisted diff review but record that native review was not exercised.",
+        "If available, generate a native PR summary from a blank description and compare it with the diff. Correct missing behavior, limitations, and validation details.",
+        "Create a personal Space containing only the synthetic project context and a short ticket-search requirement. Ask a project question and compare its answer with a fresh context-free chat.",
+        "Read the linked Spark retirement notice. Explain its historical natural-language app-building role and why a new Spark app is not a valid live exercise now.",
+        "If native review, native summary, or Spaces cannot be used, save conceptual mode for this lab and list which portions you actually practiced."
+      ],
+      "prompt": "Review this ticket feature diff against .github/copilot-instructions.md. Prioritize correctness, validation, persistence, and unsafe rendering. Cite specific changed code and distinguish verified defects from questions. Do not apply fixes until I review them.",
+      "challenge": "Without a supplied prompt, write a reviewer-ready PR description covering behavior, tests, limitations, and rollback. Compare it with the AI summary and identify any omissions.",
+      "acceptance": ["Record the PR reference without sensitive content.", "Verify or reject a review suggestion using code or a test.", "Compare a native PR summary with the diff and a Space answer with context-free chat, or label the access gap.", "Explain the exam/product mismatch for Spark; never claim live Spark practice."],
+      "alternative": "Use a local diff and draft a PR description and review checklist. Read Spaces documentation and the Spark notice. Record conceptual mode for unavailable native features; Chat-assisted review is not the native code-review feature.",
+      "resources": [
+        { "title": "Copilot code review and availability", "url": "https://docs.github.com/en/copilot/concepts/agents/code-review" },
+        { "title": "Create a PR summary", "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-for-common-tasks/create-a-pr-summary" },
+        { "title": "Copilot Spaces", "url": "https://docs.github.com/copilot/concepts/context/spaces" },
+        { "title": "Spark retirement notice", "url": "https://blog.github.com/changelog/2026-08-04-upcoming-deprecation-of-github-spark-on-github-com/" }
+      ],
+      "questions": [
+        { "prompt": "Copilot approves a PR and summarizes it accurately. Is merging automatically justified?", "choices": ["Yes; review proves correctness.", "Yes; summaries replace regression tests.", "No; verify requirements, tests, risks, and human approval independently."], "answer": 2, "explanation": "AI review and summaries can miss defects. Merge decisions require independent evidence and the repository's process." },
+        { "prompt": "The exam guide lists Spark, but official product documentation says it retired. How should you study it?", "choices": ["Buy an older plan to recreate the unavailable feature.", "Study its historical purpose and retirement, label the topic conceptual, and recheck the guide before the exam.", "Ignore the entire features domain."], "answer": 1, "explanation": "Exam scope and live availability can diverge. Preserve objective coverage without promising impossible hands-on work." }
+      ]
+    },
+    {
+      "id": "l07",
+      "title": "Explain architecture and the suggestion lifecycle",
+      "duration": "30-45 min",
+      "kind": "Conceptual only (a running app cannot prove provider internals)",
+      "access": "Public official documentation only. No paid plan or organization required.",
+      "domains": ["architecture", "responsible", "prompting"],
+      "modes": ["conceptual"],
+      "objectives": ["Explain data usage, flow, and sharing.", "Describe input processing and prompt building.", "Explain proxy filtering and post-processing.", "Visualize the code suggestion lifecycle.", "Describe limitations of LLMs and Copilot."],
+      "concepts": ["Use a high-level documented flow: editor/request context -> prompt construction -> service/model processing -> applicable filtering/post-processing -> suggestion -> developer review.", "Context is selected and bounded; do not assume every repository file or every past chat message is included.", "Retention, training use, subprocessors, and controls vary by plan, feature, settings, and current terms.", "LLMs do not establish correctness by generating fluent code; they can be stale or nondeterministic."],
+      "steps": [
+        "Choose the ticket-search prompt from L02. List the deliberate context: user request, attached code, repository instructions, examples, and relevant chat history.",
+        "Draw a high-level suggestion lifecycle, labeling the client, service, model, filtering/post-processing, and human validation boundaries. Distinguish documented behavior from assumptions.",
+        "Explain proxy filtering and post-processing as service-side handling, without asserting a universal fixed order across every Copilot surface or claiming visibility into hidden prompts.",
+        "Read the Trust Center and current Copilot data policies for the plan you actually use. Record links and checked date for training use, retention, sharing, and applicable controls. Do not reuse another plan's guarantees.",
+        "Compare a request with an attached helper against a fresh request without it. You may observe answer differences, but do not treat them as proof of provider architecture.",
+        "Explain why a passing build, an AI explanation, or a displayed exclusion icon alone does not establish all privacy and correctness guarantees."
+      ],
+      "prompt": "Help me draft a high-level, documentation-backed Copilot suggestion lifecycle for a ticket-search request. Separate documented facts from assumptions. Include context selection, service/model processing, filtering, developer review, and plan-specific data-policy questions. Do not invent internal implementation details.",
+      "challenge": "Give a two-minute, no-notes explanation of the lifecycle to an imaginary teammate. Then identify three claims that require current documentation rather than inference from app behavior.",
+      "acceptance": ["Save your lifecycle diagram or a textual arrow sequence.", "Record plan-specific policy sources and checked date; say unknown if not established.", "Explain context limits, model limitations, proxy filtering, and developer review without inventing internal details."],
+      "alternative": "This lab is intentionally conceptual. You do not need an AI call or provider logs, and must not mark it hands-on.",
+      "resources": [
+        { "title": "GitHub Trust Center", "url": "https://github.com/trust-center" },
+        { "title": "Copilot documentation", "url": "https://docs.github.com/en/copilot" },
+        { "title": "Copilot plans and controls", "url": "https://docs.github.com/en/copilot/get-started/plans" }
+      ],
+      "questions": [
+        { "prompt": "Which statement about a Copilot prompt is defensible?", "choices": ["It always contains every file in the repository.", "It always contains every message from every previous session.", "It uses selected context subject to the feature's context limits and configuration."], "answer": 2, "explanation": "Context is selected and bounded. Complete repository or cross-session memory must not be assumed." },
+        { "prompt": "You need to explain whether your prompts are used for training. What is the best evidence?", "choices": ["The current documentation and settings for your actual plan and feature.", "A colleague's statement about a different plan.", "An experiment asking Copilot what it remembers."], "answer": 0, "explanation": "Plan- and feature-specific official policy is the appropriate source. Model responses cannot prove retention or training behavior." }
+      ]
+    },
+    {
+      "id": "l08",
+      "title": "Privacy controls, exclusions, and troubleshooting",
+      "duration": "45-60 min",
+      "kind": "Hands-on where authorized + conceptual",
+      "access": "Personal settings can be inspected with your own account. Enforced exclusions need Copilot Business/Enterprise and appropriate repo-admin/org-owner/enterprise-owner access. Repository-level exclusions require an organization-owned repository with Copilot enabled.",
+      "domains": ["privacy", "features", "responsible"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Configure privacy settings, content exclusions, and editor settings.", "Describe output ownership and limitations.", "Configure suggestions matching public code filtering.", "Troubleshoot suggestions and content exclusions."],
+      "concepts": ["Instructions, .gitignore, and hiding a file in the editor are not enforced Copilot content exclusion.", "Exclusion support and limitations are client/feature dependent; use current documentation, not stale claims about all agents.", "Exclusion is a guardrail, not an OS security boundary; indirect access and third-party MCP tools have limitations.", "Output ownership is not a guarantee of uniqueness, non-infringement, security, or fitness. Public-code filtering does not replace license review."],
+      "steps": [
+        "Inspect your personal Copilot settings and editor-level enablement controls. Find the suggestions-matching-public-code policy and record its current value and who controls it. Do not change work-managed settings.",
+        "Read the current supported-client table and exclusion limitations. Note that today's docs include support for several agent surfaces; avoid the obsolete blanket claim that agents never support exclusions.",
+        "For a conceptual exercise, draft a repository exclusion pattern for /fixtures/private-sample/** containing only synthetic text. Do not create real secrets or pretend a local YAML file enforces policy.",
+        "Only with authorization in a disposable organization-owned repository, configure that pattern in GitHub Settings > Copilot > Content exclusion. Record your role and policy scope without organization details.",
+        "Refresh policy as documented, verify the client indicator and supported behavior using harmless fixture content, and contrast with a nonexcluded file. Do not attempt to bypass exclusions to test them.",
+        "Troubleshoot a nonworking suggestion systematically: account/seat, client version, file enablement, quota, policy inheritance, exclusion pattern, connectivity, and client diagnostics. Record observed facts, not guesses.",
+        "Read current output-ownership terms and explain why public-code filtering does not make license review unnecessary. Restore only settings you changed in the disposable repository."
+      ],
+      "prompt": "Using the current official content-exclusion documentation, help me draft a harmless exclusion verification checklist. Separate settings I can change personally from organization-only controls. Explain limitations for indirect file access and third-party MCP tools. Do not access excluded files or real secrets.",
+      "challenge": "Diagnose this scenario without changing production policy: exclusions appear configured, but a suggestion contains type information also referenced by a permitted file. List safe explanations and authorized next checks.",
+      "acceptance": ["Record the public-code setting and whether it is user- or policy-controlled.", "Explain .gitignore versus exclusion, scope inheritance, output rights, and filtering limitations.", "For hands-on completion, configure and verify a real authorized exclusion with synthetic data; otherwise select conceptual mode.", "Record a systematic troubleshooting sequence and current documentation date."],
+      "alternative": "With only a personal repository, complete a tabletop exclusion plan and troubleshooting decision tree. Select conceptual mode. Do not buy a Business seat or use an employer's repository solely to finish this lab.",
+      "resources": [
+        { "title": "Content exclusion support and limitations", "url": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion" },
+        { "title": "Configure exclusions and required access", "url": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot" },
+        { "title": "GitHub terms and policies", "url": "https://docs.github.com/en/site-policy" }
+      ],
+      "questions": [
+        { "prompt": "You put a private fixture in .gitignore and tell Copilot not to read it. Have you configured enforced content exclusion?", "choices": ["Yes; all ignored files are automatically excluded.", "No; repository instructions and Git ignore rules are not the Copilot exclusion policy.", "Yes; a comment is equivalent to an administrator policy."], "answer": 1, "explanation": "Git tracking, instruction guidance, and Copilot exclusion are distinct controls. Organization-owned repository and policy requirements still apply." },
+        { "prompt": "Does enabling public-code filtering guarantee generated code has no licensing or security risk?", "choices": ["Yes, filtering is a legal and security guarantee.", "Yes, if the code compiles.", "No; review provenance, licensing obligations, correctness, and security independently."], "answer": 2, "explanation": "Filtering is a safeguard with limits, not an assurance of uniqueness, legal suitability, or secure behavior." }
+      ]
+    },
+    {
+      "id": "l09",
+      "title": "Organization policies, audit logs, and subscription APIs",
+      "duration": "45-60 min",
+      "kind": "Access-restricted hands-on or conceptual tabletop",
+      "access": "Copilot Business/Enterprise or applicable current organization offering; authorized organization owner/admin with permission for each policy, audit, and billing/API action. Enterprise settings may override organization settings. No internal access is assumed.",
+      "domains": ["features", "privacy", "responsible"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Configure organization-wide policies and feature availability across IDEs and github.com.", "Enable Copilot code-review policies.", "Use audit log events.", "Manage subscriptions through the REST API."],
+      "concepts": ["An individual Pro subscription does not grant organization policy, audit, or seat-management permissions.", "Enterprise inheritance and role boundaries affect what an organization owner can change.", "Read-only subscription/seat inventory differs from assigning seats, which can incur charges.", "Audit logs support accountability; record actual event types from current docs instead of inventing event names."],
+      "steps": [
+        "Create a tabletop policy matrix for this synthetic app: IDE Chat, agents, MCP, github.com features, code review, public-code matching, and exclusions. Mark desired state, scope, authorized role, and cost implications.",
+        "Use the official organization policy documentation to identify which settings are inherited or unavailable in your environment. Do not request internal credentials.",
+        "With explicit authorization in a disposable organization only, inspect and change one reversible, nonbilling Copilot policy. Record before/after state and restore it.",
+        "Inspect the code-review policy and distinguish enabling the feature from allowing unlicensed members to consume paid usage. Do not enable billing or automatic reviews merely for practice.",
+        "Locate the resulting actual audit event using current documentation and authorized audit access. Redact actor and organization identity from your evidence.",
+        "Read the Copilot REST API documentation. Draft a read-only seat inventory request such as GET /orgs/{org}/copilot/billing/seats and identify the documented authentication and permission requirements.",
+        "For the subscription-management objective, describe the documented assignment/removal endpoints, request shape, authorization, and billing consequences. Do not issue mutating subscription requests unless separately authorized; a dry run is conceptual evidence, not executed seat management."
+      ],
+      "prompt": "Draft an organization Copilot policy matrix for a synthetic training repository. For each policy, distinguish role, scope, inheritance, audit evidence, and potential billing. Use official docs. Provide only a read-only seat inventory request template with placeholders; never ask me to paste a token.",
+      "challenge": "Resolve a tabletop conflict: an organization owner wants an agent feature enabled, but enterprise policy disables it. Explain who must act, what evidence to collect, and why changing editor settings cannot override it.",
+      "acceptance": ["Save a policy matrix, a code-review policy explanation, and an audit-query plan.", "Explain least-privilege API authentication and seat-management billing risks.", "Hands-on mode requires an authorized real policy change, actual audit observation, and read-only inventory; clearly note that subscription mutations remain conceptual unless separately executed.", "Use conceptual mode if any required access is missing; never mark an imagined audit event as observed."],
+      "alternative": "Complete the policy matrix, audit interpretation exercise, and API request/response design entirely from public documentation. This is the intended route for a personal account; it does not demonstrate administrator access.",
+      "resources": [
+        { "title": "Organization policies", "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies" },
+        { "title": "Copilot REST API", "url": "https://docs.github.com/en/rest/copilot" },
+        { "title": "Organization audit log", "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization" }
+      ],
+      "questions": [
+        { "prompt": "Your personal Copilot Pro account cannot change organization exclusions. What is the likely missing prerequisite?", "choices": ["More Azure credits.", "Disabling editor validation.", "An eligible organization configuration and the appropriate authorized administrative role."], "answer": 2, "explanation": "Individual subscription ownership does not confer organization administration or unlock organization-only policy surfaces." },
+        { "prompt": "You want to practice subscription APIs without incurring charges. Which approach is appropriate?", "choices": ["Use authorized read-only inventory, and study assignment/removal requests as a clearly labeled tabletop exercise.", "Assign several seats and assume deleting them cancels every charge.", "Share a full-access token in chat to simplify debugging."], "answer": 0, "explanation": "Read-only inventory avoids seat mutations. Billing and credentials require explicit authorization and careful handling." }
+      ]
+    },
+    {
+      "id": "l10",
+      "title": "Independent capstone and readiness review",
+      "duration": "60-90 min",
+      "kind": "Independent hands-on + conceptual teach-back",
+      "access": "Local app and your existing Copilot entitlement. Organization-only work stays conceptual if access is absent.",
+      "domains": ["responsible", "features", "architecture", "prompting", "productivity", "privacy"],
+      "modes": ["hands-on", "conceptual"],
+      "objectives": ["Integrate responsible use, feature selection, context crafting, productivity, architecture knowledge, and privacy safeguards.", "Identify remaining objective gaps rather than treating app completion as an exam-pass guarantee."],
+      "concepts": ["Self-reported lab completion measures practice, not certification readiness or an official score.", "You should be able to explain why an AI workflow is appropriate and when not to use it.", "Unavailable administrator features remain study obligations even when hands-on work is impossible."],
+      "steps": [
+        "Close the guided prompts. Select one new ticket feature: due dates, stable sorting, or archive/unarchive. Write a small requirement with error behavior and backward compatibility before using Copilot.",
+        "Choose inline completion, Chat, scoped edits, agent, or CLI deliberately. Craft your own context and constraints, implement the feature, and reject unrelated changes.",
+        "Add regression checks that fail without the new behavior. Run build, existing smoke checks, and any focused unit tests. Verify old saved state still loads.",
+        "Record one rejected AI suggestion, one accepted suggestion, and the evidence for each decision. Compare manual effort with AI-assisted effort without inventing productivity numbers.",
+        "Give a no-notes teach-back on the six domains, including the suggestion lifecycle, prompt context, public-code filtering, output limitations, and administrator-only controls.",
+        "Review every objective in docs\\OBJECTIVES.md. Mark practice, conceptual study, and access gaps honestly. Retry wrong knowledge checks after explaining why the distractors are wrong.",
+        "Recheck the official English exam guide 7-10 days before booking or sitting the exam. Use official preparation resources and the exam sandbox; this project's questions are original practice, not real exam items."
+      ],
+      "prompt": "No starter prompt for this capstone. Write your own request with the task, relevant files, constraints, examples if useful, verification criteria, and permission boundaries.",
+      "challenge": "Complete the selected feature with no guided implementation steps. Then explain how you would perform a safe organization-level rollout without claiming personal settings can enforce enterprise policy.",
+      "acceptance": ["Show the independent feature working, a meaningful regression check, and preserved prior state.", "Record your own prompt, workflow choice, review decisions, and actual test results.", "Complete a six-domain teach-back and list remaining conceptual or access gaps.", "Do not report a predicted exam score from this dashboard."],
+      "alternative": "If Copilot access is unavailable, design the feature and teach back the six domains. Mark conceptual mode and return to the independent Copilot implementation when access permits.",
+      "resources": [
+        { "title": "Current official exam guide", "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300" },
+        { "title": "Copilot Fundamentals Part 1", "url": "https://learn.microsoft.com/en-us/training/paths/copilot/" },
+        { "title": "Copilot Fundamentals Part 2", "url": "https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/" },
+        { "title": "Official exam sandbox", "url": "https://aka.ms/examdemo" }
+      ],
+      "questions": [
+        { "prompt": "You completed all conceptual alternatives but never used Copilot. What does the dashboard establish?", "choices": ["Full hands-on proficiency.", "Recorded conceptual study, with remaining practical gaps.", "A guaranteed passing exam score."], "answer": 1, "explanation": "Conceptual study is valuable but is not evidence of using the actual tools. The tracker intentionally distinguishes the two." },
+        { "prompt": "The exam is approaching and your project tests pass. What is the best final preparation step?", "choices": ["Ignore objectives that require organization access.", "Memorize the project's answer indexes.", "Recheck the official guide, explain each objective, and target remaining conceptual and practical gaps."], "answer": 2, "explanation": "Passing project tests covers only part of exam scope. Current objectives and explicit gap review guide final preparation." }
+      ]
+    }
+  ]
+}

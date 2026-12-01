@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyDesk | GH-300 practice</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">C# + ASP.NET Core / GH-300</span>
+    <h1>StudyDesk</h1>
+    <p>One small app. Deliberate Copilot practice. Evidence, not just checkboxes.</p>
+    <p id="version"></p>
+  </header>
+  <main>
+    <div id="error" role="alert" hidden></div>
+    <section id="start-here" aria-labelledby="start-heading">
+      <span class="eyebrow">New here? Begin with this section</span>
+      <h2 id="start-heading">Start here: your first study session</h2>
+      <p>You are learning to use GitHub Copilot to plan, write, review, and test C# code.
+        StudyDesk is both your workbook and the small ticket app you will improve.
+        You do not need to build the whole project yourself before starting.</p>
+      <p><a id="start-lab" class="start-link" href="#l01">Begin L01: setup and your first Copilot interaction</a></p>
+      <p>First time running the app? Follow these steps in order. If this page is already running on your
+        computer, you can go straight to L01; these commands are here for your next startup too.</p>
+      <ol class="startup-steps">
+        <li>
+          <strong>Open the project terminal.</strong>
+          <p>Open the GH300 folder in VS Code, then choose Terminal &gt; New Terminal.
+            Use PowerShell from the repository root (the folder containing README.md, src, and scripts).
+            You need the .NET 10 SDK installed.</p>
+        </li>
+        <li>
+          <strong>Build: check that the starting code compiles.</strong>
+          <pre><code>dotnet build .\src\StudyDesk</code></pre>
+          <p>This restores required .NET project assets and compiles the C# app. Look for
+            <code>Build succeeded</code>. A successful build catches compiler errors, but does not prove the app behaves correctly.</p>
+        </li>
+        <li>
+          <strong>Test: check the app's starting behavior.</strong>
+          <pre><code>powershell -ExecutionPolicy Bypass -File .\scripts\Smoke-Test.ps1</code></pre>
+          <p>This script builds and starts a temporary local server, checks tickets, quizzes, and saved-state behavior,
+            then stops it. It uses isolated synthetic data, not your study progress.
+            Look for <code>PASS</code>. The execution-policy option applies to this PowerShell process, not a permanent machine setting;
+            follow any managed-device restrictions.</p>
+        </li>
+        <li>
+          <strong>Run: launch your workbook locally.</strong>
+          <pre><code>dotnet run --project .\src\StudyDesk</code></pre>
+          <p>Keep this terminal running and open <a href="http://localhost:5080">http://localhost:5080</a>.
+            Use this address, not the temporary test-server address.
+            Press Ctrl+C in the terminal when you want to stop the app.
+            If the app is already running, do not start a second copy.</p>
+        </li>
+        <li>
+          <strong>Begin L01, not the independent challenges.</strong>
+          <p>Check your Copilot access, create one synthetic ticket, and ask Copilot to explain the request flow.
+            Save L01 as <code>in-progress</code> to check your quiz answers; record what you actually did before marking it complete.
+            Work one lab at a time, and bring confusing instructions back so we can refine them.</p>
+        </li>
+      </ol>
+      <p class="muted">If a command fails, stop and inspect the error before continuing. Ask Copilot to explain it,
+        sharing only relevant code and synthetic output, never keys or saved study evidence.
+        Build and test commands are your baseline for validating later AI-generated changes, not just setup rituals.</p>
+    </section>
+    <section aria-labelledby="access-heading">
+      <h2 id="access-heading">Copilot access and study notes</h2>
+      <p>Check your GitHub Copilot plan in GitHub Settings &gt; Copilot.
+        An Azure subscription is not a Copilot entitlement. This app needs no Azure account, AI API key, or paid deployment.</p>
+      <ul id="notices"></ul>
+    </section>
+    <section aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Your evidence dashboard</h2>
+      <p id="summary"></p>
+      <progress id="overall" value="0" max="10" aria-label="Labs completed"></progress>
+      <div id="domains" class="grid"></div>
+      <p class="muted">Conceptual substitutes never count as hands-on practice. Completion requires evidence and all quiz answers correct.
+        This tracker is self-reported, not an exam score or readiness prediction.</p>
+      <button id="export" type="button">Export progress backup</button>
+      <span id="save-message" role="status" aria-live="polite"></span>
+    </section>
+    <section aria-labelledby="tickets-heading">
+      <h2 id="tickets-heading">The app you will extend: a tiny ticket board</h2>
+      <p>Start with create, list, close, and reopen. Add search, priority, tests, and refactoring yourself in the labs.</p>
+      <form id="ticket-form">
+        <label for="ticket-title">New synthetic ticket</label>
+        <div class="row"><input id="ticket-title" maxlength="120" required placeholder="Add a priority filter">
+          <button type="submit">Add ticket</button></div>
+      </form>
+      <ul id="tickets"></ul>
+    </section>
+    <section aria-labelledby="labs-heading">
+      <h2 id="labs-heading">Your learning path</h2>
+      <p>Work in order. Each lab has a guided route, an independent challenge, and original knowledge checks.
+        You can split a lab into 25-minute sessions.</p>
+      <div id="labs"></div>
+    </section>
+  </main>
+  <footer>Local-only learning tool. Do not enter secrets, customer data, or internal organization information.</footer>
+</body>
+</html>
