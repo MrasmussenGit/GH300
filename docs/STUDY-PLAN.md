@@ -21,8 +21,14 @@ labs and move the exam rather than dropping the conceptual domains.
 
 ## How to use one session
 
-1. Read the mapped objectives and distinguish actions from explanation topics.
-2. Do one guided chunk; inspect every proposed change or permission request.
+Use README only to get the app running, then start L01 inside the app.
+Do not read all the project documents before starting: alternate short reading
+and practical work within each lab, in lab order.
+
+1. Read the current lab's objectives, access requirements, and concepts.
+   Consult its official links for the topic you are about to practice.
+2. Read and do one guided chunk; inspect every proposed change or permission
+   request. Try the optional independent challenge after the guided work.
 3. Run the relevant checks. Save `in-progress` to see quiz explanations.
 4. Explain why the incorrect choices are wrong; revise your answers.
 5. Record brief evidence and whether the independent challenge remains open.

@@ -143,6 +143,125 @@ work. Do not mistake these exercises for missing baseline implementation.
 - Documentation-only change; no new build or test run was needed. Validation
   results above belong to their respective implementation checkpoints.
 
+### 2026-12-01 - Clarified fresh-clone startup
+
+- Clarified that cloning retrieves committed source but does not start the app,
+  launch VS Code, or open a browser. Project files still need a commit and remote
+  push before a remote clone can include them; neither was performed.
+- Added a fresh-clone entry point in README: install the .NET 10 SDK, open the
+  repository, use the root PowerShell terminal, build/test/run, then manually
+  open http://localhost:5080/.
+- Confirmed the configured `http` launch profile uses port 5080. Documented
+  `--launch-profile http` for explicit selection. The root route displays the
+  existing Start here home page by default once the server is running.
+- Explained that port 5087 belonged to temporary browser checks and that a fresh
+  clone does not include ignored learner progress.
+- Documentation-only clarification checked against launch settings; no new
+  runtime checks were run.
+
+### 2026-12-01 - Made README recognition and Markdown viewing explicit
+
+- Kept the standard README.md filename so GitHub displays it automatically;
+  changed its heading to **START HERE - StudyDesk GH-300 Practice**.
+- Put Windows VS Code Markdown preview instructions immediately below the
+  heading: Ctrl+Shift+V for preview, Ctrl+K then V for side-by-side preview,
+  or Command Palette > Markdown: Open Preview.
+- Clarified these are editor commands, not terminal commands.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Made preview instructions readable without formatting
+
+- Replaced the opening Markdown-preview paragraph with short numbered steps,
+  plain shortcut text, and separate alternatives.
+- Added the editor-focus step and explained the key sequence for side-by-side
+  preview. Kept the instructions readable in both raw source and rendered form.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Put the preview shortcut on the very first line
+
+- Added a plain-text, uppercase VS Code preview instruction before the README
+  heading so it is immediately visible when the raw file opens after cloning.
+- The first line explicitly says to press Ctrl+Shift+V; the second clarifies
+  editor focus and that this is not a terminal command.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Removed circular README preview instructions
+
+- Removed the redundant "Open README.md" step and the extended preview tutorial:
+  the student is already in the file to read those instructions.
+- Kept a short, plain-text shortcut tip directly below the current heading,
+  with an explicit instruction to skip it if already viewing formatted text.
+- This supersedes the earlier preview-instruction layout; the heading remains
+  first in the current README.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Explained the starter project's role before listing features
+
+- Replaced the abrupt opening app description with a "What we will use to study"
+  section using student-oriented bullets.
+- Explained that StudyDesk is the provided working starter project, not a
+  separate app the student must first create, and that Copilot skills are the
+  learning goal.
+- Connected the ticket exercises, built-in workbook, local progress, and
+  conceptual alternatives to the setup-then-L01 learning sequence.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Removed Git publishing jargon from student startup
+
+- Reworded fresh-clone setup to assume the student already has the project files
+  and explain the next action: start a local server to view the workbook.
+- Removed commit/push/remote prerequisites and temporary verification-port
+  history from the student introduction. Repository backup status and test-server
+  history remain in this developer handoff log.
+- Removed the duplicate startup sequence and standalone run example before the
+  checklist, leaving one build/test/run flow with explicit terminal instructions.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Made the reading/practice sequence explicit
+
+- Added a README study-process section: setup once, switch to L01 in the app,
+  alternate topic reading with guided practice, then check answers and save
+  evidence before proceeding to L02.
+- Clarified that neither the entire README nor all linked documentation must be
+  read before the first lab; later README sections are reference material.
+- Labeled the startup checklist as actions to do now and made its exit point
+  explicit: click Begin L01, then follow that lab rather than keep reading.
+- Removed premature lab-completion instructions from setup and allowed reuse of
+  just-verified setup results rather than rerunning unchanged steps.
+- Aligned the study plan's session guidance with this sequence. Independent
+  challenges remain optional stretch work after guided practice.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Replaced vague setup directions with exact section links
+
+- Replaced "startup checklist below" and related setup references with the exact
+  heading, "Startup checklist - do these steps now", linked within README.
+- Stated explicitly that the numbered setup steps are in this same file,
+  rather than requiring the student to guess the destination.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Distinguished personal Copilot settings from repository settings
+
+- Replaced the ambiguous "GitHub > Settings > Copilot" startup instruction with
+  an explicit personal-account check in a web browser and a direct link to
+  https://github.com/settings/copilot.
+- Added the profile-picture navigation path and distinguished it from repository
+  settings, VS Code settings, and the Azure portal. No account data was accessed.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-01 - Added explicit prerequisites, starting with a GitHub account
+
+- Added a prominent README prerequisites section before the study/setup flow,
+  beginning with a GitHub account and a free account-creation link.
+- Distinguished account creation from Copilot access, and stated that Azure
+  credentials or resources do not replace a GitHub account for these exercises.
+- Listed the editor, .NET 10 SDK, PowerShell, browser, and connectivity needs,
+  with Git needed for cloning/Git exercises rather than local app execution.
+- Clarified that the local workbook needs no GitHub login, paid plan, Azure
+  resource, or employer organization; actual Copilot practice needs account
+  access. Added account-creation guidance to the checklist and access guide.
+- Documentation-only change; no build or runtime checks were needed.
+
 ## How to run and validate
 
 From the repository root in PowerShell:

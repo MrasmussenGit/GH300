@@ -6,10 +6,17 @@ Feature support, quotas, model choice, and policy can change.
 
 ## Your starting point
 
+You need a **GitHub account** for the Copilot exercises. If you do not have one,
+[create a free account](https://github.com/signup), then use the same account
+for GitHub.com and Copilot sign-in in your IDE. Account creation is separate
+from enabling a Copilot plan; check
+[your personal Copilot settings](https://github.com/settings/copilot).
+The local StudyDesk workbook itself does not require a GitHub login.
+
 An Azure subscription is not an entitlement to GitHub Copilot. You do not need
 Azure AI Foundry, Azure OpenAI, a model API key, or a hosted application here.
-First inspect GitHub **Settings > Copilot** and sign into the same account in your
-IDE. Check whether an existing entitlement already meets your needs.
+Inspect your personal Copilot settings to check whether existing access already
+meets your needs.
 
 Use Free where available to start core IDE exercises, within its allowance.
 A paid individual plan may be useful for usage or feature access, but is not
