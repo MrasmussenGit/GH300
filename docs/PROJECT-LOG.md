@@ -1,6 +1,6 @@
 # StudyDesk project log and handoff
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-02.
 
 ## Resume here
 
@@ -10,14 +10,17 @@ Check the current worktree before editing; this log is a checkpoint, not a
 replacement for the code or current environment.
 
 **Current state:** the initial GH-300 study application is implemented and
-validated. Dark mode and explicit student onboarding are in place. The next step
-is for the learner to start L01 and refine the workbook through actual use, not
-for an agent to solve the remaining exercises in advance.
+validated. Dark mode and explicit student onboarding are in place, including a
+personal practice-repository setup guide. The next step is for the learner to
+verify their practice repository, start L01, and refine the workbook through
+actual use, not for an agent to solve remaining exercises in advance.
 
-**Repository checkpoint:** at this update, all project files are untracked and
-the repository has no commits. No commit or push has been requested or performed.
-Files are saved locally, but are not yet backed up by Git history or a remote.
-Do not treat this document as a remote backup.
+**Repository checkpoint:** checked 2026-12-02, local Git history now exists
+(latest local commit observed: `0b1cc61`), and the worktree was clean before this
+documentation update. Earlier entries describing untracked files refer to the
+initial session, not the current state. The assistant has not performed a commit
+or push. Remote backup status has not been verified; do not treat this document
+as a remote backup.
 
 ## Purpose and standing decisions
 
@@ -50,6 +53,7 @@ Do not treat this document as a remote backup.
 | Browser | [app.js](../src/StudyDesk/wwwroot/app.js), [style.css](../src/StudyDesk/wwwroot/style.css) | Dark workbook, dashboard, ticket board, lab forms, JSON backup export |
 | Objective map | [OBJECTIVES.md](OBJECTIVES.md) | Detailed six-domain mapping and final gap-review checklist |
 | Access | [ACCESS.md](ACCESS.md) | Plan/role requirements, cost warnings, conceptual substitutes |
+| Practice repository | [REPOSITORY-SETUP.md](REPOSITORY-SETUP.md) | Create a personal destination, copy starter history, verify before pushing, return to app setup |
 | Schedule | [STUDY-PLAN.md](STUDY-PLAN.md) | Flexible session-based sequence and readiness review |
 | Validation | [Smoke-Test.ps1](../scripts/Smoke-Test.ps1) | 115 isolated HTTP/curriculum/persistence checks |
 | Customization | [instructions](../.github/copilot-instructions.md), [test prompt](../.github/prompts/ticket-tests.prompt.md), [VS Code tasks](../.vscode/tasks.json) | Conventions, reusable prompting example, build/run/test tasks |
@@ -262,6 +266,93 @@ work. Do not mistake these exercises for missing baseline implementation.
   access. Added account-creation guidance to the checklist and access guide.
 - Documentation-only change; no build or runtime checks were needed.
 
+### 2026-12-02 - Clarified account reuse, study separation, and sign-in safety
+
+- Checked GitHub's official account guidance: use an existing personal account
+  and a dedicated practice repository rather than require another personal
+  account. Distinguished enterprise-managed accounts and employer policy.
+- Added README and access-guide explanations of personal repository separation,
+  optional private visibility, and why repository separation is not an agent
+  sandbox or a transfer of Copilot access to a new account.
+- Inspected the API and browser request paths without reading learner storage.
+  Confirmed the current workbook implements no GitHub authentication or token
+  collection; local browser API calls use the app's own endpoints.
+- Distinguished GitHub.com and official-tool authentication from the local
+  workbook, which needs no login. Added permission-review, MFA/passkey,
+  user-initiated device-code, and no-credentials-in-notes guidance.
+- Documented that local storage is unencrypted, the app has no authentication,
+  loopback/synthetic-data limits still apply, and these observations are not a
+  blanket security guarantee or a vulnerability assessment.
+- Corrected the stale no-commits checkpoint after observing existing local Git
+  history. Did not inspect remote URLs, change credentials, commit, or push.
+- Documentation-only changes; no new build or runtime checks were run.
+
+### 2026-12-02 - Added an actionable personal-repository setup guide
+
+- Chose one linked repository-setup guide instead of creating a document for
+  every prerequisite. README remains the student entry point.
+- Explained repository/local folder/clone/commit/push terminology and the purpose
+  of a personal practice copy, with private visibility recommended unless the
+  student deliberately wants to share the code.
+- Added steps for creating an empty repository, using an existing starter clone
+  or cloning into a new folder, preserving the starter connection, and making
+  the personal repository the push destination.
+- Required owner/destination/tracked-file review before pushing, preserved
+  existing work, distinguished ignored from already-tracked files, and cautioned
+  against credentials, sensitive history, and force pushes.
+- Included an already-set-up skip path, a clear return to README build/test/run,
+  and the later branch/change/test/review/commit/push workflow.
+- Added a numbered repository-preparation step to the README checklist and a
+  cross-link from the access guide. No repository was created, remotes changed,
+  credentials accessed, commit made, or code pushed by the assistant.
+- Documentation-only change; no build or runtime checks were run.
+
+### 2026-12-02 - Made the Copilot settings check outcome-driven
+
+- Replaced "check your settings" with the exact page area to inspect, example
+  active-status wording, result-specific actions, and a completion condition.
+- Added an access-result table covering active individual/organization access,
+  Free setup, blocked/expired/unclear access, and payment-only offers.
+- Distinguished an organization-provided seat on a personal account from an
+  enterprise-managed user account, permitted-use checks, and admin permissions.
+- Explicitly told students not to change policy, billing, or usage limits just
+  to complete this check, and named the next step: prepare the practice repo.
+- Kept account identity, organization identity, usage totals, and screenshots
+  out of the documentation; examples are generic.
+- Documentation-only change; no account settings were changed and no build or
+  runtime checks were run.
+
+### 2026-12-02 - Covered new-account enrollment and distinct Copilot states
+
+- Rechecked official Copilot enrollment and troubleshooting documentation.
+  Corrected the assumption that every new personal account needs manual
+  activation: current docs say most individuals can start Free without setup.
+- Added a new-account sequence, actual documented Free button examples, a
+  harmless web-chat check, and explicit separation from later IDE verification.
+- Expanded access guidance for active Free/paid/eligible no-cost access,
+  enrollment and verification prompts, organization seats, trials, expired or
+  canceled plans, failed activation/renewal, quotas/rate limits, policy blocks,
+  editor configuration, and account restrictions/support.
+- Explained overlapping states and settings ownership; do not buy a trial,
+  enable paid overage, change managed controls, or create accounts to bypass
+  restrictions. Deferred privacy-setting exercises to L08.
+- Added README links directly to the new-account steps and state/action table.
+- Documentation-only change; official sources were checked, but no account
+  setup, settings changes, build, or runtime checks were performed.
+
+### 2026-12-02 - Named the Microsoft C# extension and its setup steps
+
+- Replaced the vague C#-support prerequisite with the extension name, Microsoft
+  publisher, exact ID, official Marketplace link, and Ctrl+Shift+X install/
+  enable/reload instructions.
+- Added a language-service check using Program.cs hover information rather than
+  treating syntax coloring as proof of working C# tooling.
+- Explained that C# Dev Kit includes the C# extension and that neither extension
+  installation nor language support establishes Copilot account access.
+- Verified the instructions against Microsoft's C# documentation and the
+  official extension listing. Documentation-only change; did not install or
+  enable extensions, build the app, or run runtime checks.
+
 ## How to run and validate
 
 From the repository root in PowerShell:
@@ -293,9 +384,9 @@ development milestones, not private learner evidence or a transcript.
    No credentials, account identifiers, or organization details are needed.
 3. Refine confusing instructions based on actual use while preserving existing
    curriculum, progress, and dark mode.
-4. Git history/remote backup has not been established. If requested, review
-   exactly what will be committed and exclude private/generated data before any
-   commit or push.
+4. Local Git history exists as of 2026-12-02; remote backup is unverified.
+   If a commit or push is requested, review exactly what will be included and
+   exclude private/generated data before acting.
 5. Recheck official objectives and feature availability 7-10 days before the
    actual exam; do not treat this dated verification as permanent.
 

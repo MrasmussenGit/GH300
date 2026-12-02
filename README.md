@@ -35,28 +35,87 @@ early-January 2027 exam. No Azure deployment, AI API key, or Azure spending is n
 ## Prerequisites - what you need before starting
 
 - **A GitHub account.** This is required for the GitHub Copilot exercises.
-  If you do not have one, [create a free GitHub account](https://github.com/signup).
+  Use your existing personal account if you have one; you do not need a second
+  account just for this course. Keep practice in a separate repository under
+  your personal account, outside any employer organization, and use synthetic
+  data. Make the repository private if you do not want to publish your code.
+  If you do not have a personal account,
+  [create a free GitHub account](https://github.com/signup).
+  If your only account is employer-managed, follow your employer's rules and use
+  a personal account for independent study outside that enterprise.
   You will use the same account on GitHub.com and when signing into Copilot
   in VS Code. An Azure or Microsoft account alone is not a substitute.
 - **GitHub Copilot access on that account.** A GitHub account does not
-  automatically include every Copilot feature. Check
+  automatically include every Copilot feature. Open
   [your personal Copilot settings](https://github.com/settings/copilot)
-  after signing in. Use existing access or Copilot Free if available; a paid
-  plan is not a prerequisite for starting.
-- **VS Code with C# support and GitHub Copilot enabled.** This is where you
-  will read, change, and test the code with Copilot.
+  after signing in and look at the plan/status panel near the top.
+  **New account?** Copilot Free may already be available; if not, use an
+  explicitly Free setup option when offered, not a paid trial. Follow the
+  [new-account steps](docs/ACCESS.md#if-you-just-created-your-github-account).
+  A message such as **"GitHub Copilot Enterprise is active for your account"**
+  confirms access; you do not need to buy another plan. If it says access is
+  managed by an organization, confirm that personal study is permitted.
+  For not-enabled/setup prompts, active plans, trials, expired access, limits,
+  policy blocks, and editor problems, see
+  [the access-state table and actions](docs/ACCESS.md#match-the-state-to-the-next-action).
+- **Your own practice repository.** Use a repository under your personal account
+  for code changes and later pull requests, not the course starter or an
+  employer repository. Follow the
+  [step-by-step repository setup guide](docs/REPOSITORY-SETUP.md) when you reach
+  **Prepare your practice repository** in the startup checklist.
+- **VS Code with Microsoft's C# extension installed and enabled.**
+  This adds C# code completion, error diagnostics, and code navigation.
+  To set it up in VS Code:
+  1. Press **Ctrl+Shift+X** to open the **Extensions** view.
+  2. Search for **C#** and select **C#**, published by **Microsoft**.
+     The exact extension ID is `ms-dotnettools.csharp`; you can search for
+     `@id:ms-dotnettools.csharp` to avoid similarly named extensions.
+     Here is its [official Marketplace page](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp).
+  3. Click **Install**. If it is already installed but disabled, choose **Enable**
+     for this workspace. Reload VS Code if prompted.
+  4. Open [Program.cs](src/StudyDesk/Program.cs) and let the C# tooling finish
+     loading. With the .NET SDK installed, hovering over a C# symbol should show
+     type information; this confirms language support beyond text coloring.
+
+  Already using Microsoft's **C# Dev Kit**? It installs the C# extension as a
+  dependency, so you do not need a second copy. Dev Kit provides additional
+  project/testing tools but is not required for this project's command-line
+  build and smoke checks.
+- **GitHub Copilot enabled in VS Code.** C# language support and Copilot are
+  separate: installing C# does not sign you into Copilot or give you a Copilot
+  plan. L01 walks through Copilot sign-in and verifies a real interaction.
 - **The .NET 10 SDK**, not just the runtime. This builds and runs StudyDesk.
   Get it from the [official .NET 10 download page](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 - **PowerShell and a web browser.** PowerShell runs the setup and test commands;
   your browser displays the local study workbook.
 - **Internet access** for GitHub sign-in, Copilot, documentation, and initial
-  project restore. You only need Git installed if you use it to clone the
-  project or perform the later Git workflow exercises.
+  project restore. **Git** is needed for the personal-repository setup and Git
+  exercises; it is not needed merely to run the local workbook.
 
 **Not required:** an Azure account, Azure subscription, AI API key, paid cloud
 deployment, or access to an employer's GitHub organization. StudyDesk runs
 locally without a GitHub login; the account and Copilot access are for the
 hands-on Copilot exercises. Organization-only labs have conceptual alternatives.
+
+### Where you sign in - and where you do not
+
+- **GitHub.com:** sign in on GitHub's HTTPS website to check your plan and use
+  repository features. Enable two-factor authentication or a passkey.
+- **VS Code / Copilot CLI:** use the official tools' GitHub sign-in flow. Check
+  the publisher, requested permissions, and account before authorizing. Only
+  approve a sign-in or device code you initiated yourself.
+- **StudyDesk at localhost:5080:** no sign-in is required. The workbook does not
+  implement GitHub authentication or collect GitHub passwords or tokens.
+  Never enter a password, personal access token, recovery code, or API key into
+  its tickets, study notes, or chat prompts. A GitHub login form on this local
+  workbook would be unexpected; stop rather than enter credentials.
+
+A separate practice repository helps organize your work; it does not sandbox
+Copilot agents or restrict all their tools. Review tool permissions and proposed
+commands, and keep employer repositories and sensitive files out of the study
+workspace. The local workbook has no authentication and stores unencrypted study
+data: keep it on loopback and use synthetic data only. This is not a guarantee
+that any cloned code or extension is safe.
 
 ## How the study process works
 
@@ -94,8 +153,9 @@ section in this README walks you through starting its local server and opening
 the study workbook in your browser. The server runs on your own computer;
 nothing is deployed to Azure.
 
-Follow the checklist once, in order: check your tools, build the app, test it,
-then run it and open the home page.
+Follow the checklist once, in order: check your account access, prepare your
+practice repository, check your tools, build and test the app, then run it and
+open the home page.
 
 ### Startup checklist - do these steps now
 
@@ -111,11 +171,30 @@ with L01 inside the app rather than reading the rest of this README first.
    choose **Settings**, then **Copilot**.
    This is your account's settings page, **not this repository's Settings tab,
    VS Code settings, or the Azure portal**.
-   Check which Copilot plan or access is shown. Use access you already have,
-   or Copilot Free if available; do not purchase a plan just to start.
-   For feature-specific requirements, see this project's
-   [access guide](docs/ACCESS.md).
-2. Make sure the **.NET 10 SDK** is installed. Open this project folder in
+   Look at the **plan/status panel near the top of the page**:
+   - If it says a Copilot plan **is active for your account**, this check is
+     complete. You do not need to click an upgrade or change a setting.
+   - If it says **managed by an organization**, confirm that using the provided
+     access for personal study is allowed. A personal GitHub account can have
+     an organization-provided Copilot seat; this does not make you an admin.
+   - If it offers Copilot Free with no active access shown, review the Free setup
+     option if available. Do not start a paid trial or enter payment details just
+     to follow this course.
+   - If the status is unclear, access is blocked, or setup offers only payment,
+     stop and use the [access-result guide](docs/ACCESS.md#check-your-copilot-access---what-to-look-for).
+
+   **Expected result:** you know which account has usable Copilot access and
+   whether organization permission is needed. Leave policy switches and usage
+   limits unchanged. Continue to **step 2: Prepare your practice repository**.
+   IDE sign-in and a real Copilot interaction will be verified in L01.
+2. **Prepare your practice repository.** Follow
+   [Set up your own StudyDesk practice repository](docs/REPOSITORY-SETUP.md).
+   It explains how to create an empty personal GitHub repository, put the starter
+   code into it, verify the destination before sending changes, and keep private
+   study data out. If you already have the correct personal repository, the
+   guide explains what to verify and skip.
+   Return here when you reach its **Return to the app startup instructions** step.
+3. **Build, test, and run.** Make sure the **.NET 10 SDK** is installed. Open this project folder in
    VS Code with C# support, then choose **Terminal > New Terminal**.
    Use PowerShell in the project root (the folder containing this README,
    src, and scripts). Run these commands in order:
@@ -132,9 +211,9 @@ with L01 inside the app rather than reading the rest of this README first.
    stop it. If a command fails, investigate before continuing. Do not start a
    second app process if one is already running.
 
-3. Open **http://localhost:5080** manually in your browser. The first run may
+4. Open **http://localhost:5080** manually in your browser. The first run may
    show a firewall or local browser prompt; no cloud service is required.
-4. On the home page, click **Begin L01**. Setup is now finished: follow the
+5. On the home page, click **Begin L01**. Setup is now finished: follow the
    reading and guided steps in that lab. If it asks you to verify a build or
    test you just ran, use those results; there is no need to repeat unchanged
    setup work just to begin.
