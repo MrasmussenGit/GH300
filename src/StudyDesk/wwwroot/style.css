@@ -48,6 +48,11 @@ details { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1r
 summary { padding: 1rem; cursor: pointer; font-weight: 650; }
 .badge { display: inline-block; font-size: .75rem; padding: .15rem .5rem; border-radius: 1rem; background: var(--raised); margin-left: .5rem; }
 .lab-body { border-top: 1px solid var(--border); padding: 1.25rem; }
+.guided-steps { padding-left: 1.75rem; max-width: 80ch; }
+.guided-steps > li { background: var(--background); border-left: 3px solid var(--border); padding: .8rem 1rem; margin-bottom: .85rem; overflow-wrap: anywhere; }
+.guided-steps > li::marker { color: var(--accent); font-weight: 650; }
+.guided-steps > li > strong { display: block; color: var(--accent); }
+.guided-steps p { margin: .35rem 0 0; }
 .access { background: #302719; color: #f7d99a; border-left: 4px solid #d4a84b; padding: .75rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--background); padding: 1rem; }
 fieldset { margin: 1rem 0; border: 1px solid var(--border); border-radius: 6px; }

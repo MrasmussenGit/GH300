@@ -1,5 +1,7 @@
 # Flexible preparation plan
 
+[Back to START HERE](../README.md).
+
 This is a suggested route toward early January 2027, not a fixed exam booking.
 There is no assumed weekly-hour commitment. Use 25-minute sessions and stop at
 the end of a prompt comparison, code change, test run, or teach-back.

@@ -1,5 +1,7 @@
 # Official objective map and coverage checklist
 
+[Back to START HERE](../README.md).
+
 Authority: [Microsoft Learn GH-300 English study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300).
 Verified December 1, 2026; skills effective August 7, 2026.
 The six detailed domains are authoritative for this map; the overview contains

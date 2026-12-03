@@ -1,5 +1,7 @@
 # StudyDesk project log and handoff
 
+[Back to START HERE](../README.md).
+
 Last updated: 2026-12-02.
 
 ## Resume here
@@ -11,7 +13,34 @@ replacement for the code or current environment.
 
 **Current state:** the initial GH-300 study application is implemented and
 validated. Dark mode and explicit student onboarding are in place, including a
-personal practice-repository setup guide. The next step is for the learner to
+compact README, on-demand detailed guide, and personal practice-repository setup.
+The repository guide now gives explicit ZIP-download recovery steps that
+preserve the original folder, edits, and saved progress.
+Startup guidance assumes a first-time learner with nothing built or running;
+returning-user shortcuts follow the main instructions. Folder-opening steps
+identify the cloned root, and terminal instructions identify VS Code's top menu.
+They also explain the bottom terminal panel, checking its current directory,
+and changing to the cloned root only when needed.
+Startup explicitly distinguishes build/test completion from the long-running
+web server: "Now listening" means open the workbook, not wait for a prompt.
+The startup explanation names ASP.NET Core's built-in Kestrel server and
+explicitly states that IIS is not used or required for this workflow.
+README presents these expectations before the startup commands.
+README and the app explicitly hand study over to the workbook: return to README
+only for startup or help, not between labs. App startup steps are later reference.
+L01 now orients the learner before account/editor tasks, identifies the exact
+settings and VS Code locations, and reuses completed startup checks.
+Its first guided action now walks through GitHub.com, the profile menu,
+personal Settings, and Copilot before explaining the expected access result.
+Login is explicitly the first numbered action; settings begin in step 2.
+With approval, the stale server was restarted; the live curriculum endpoint now
+verifiably serves the login-first steps on port 5080.
+The app's startup reference is collapsed by default, and its introduction
+identifies L01 and L02 as lab headings in the app's Your learning path section.
+L01 guidance is shortened to 464 words with titled, spaced steps. Ordered
+guidance supports a title line followed by newline-separated body paragraphs,
+rendered with textContent; existing single-line steps remain supported.
+The next step is for the learner to
 verify their practice repository, start L01, and refine the workbook through
 actual use, not for an agent to solve remaining exercises in advance.
 
@@ -46,6 +75,7 @@ as a remote backup.
 | Area | Entry point | What exists |
 | --- | --- | --- |
 | Student startup | [README](../README.md), [workbook page](../src/StudyDesk/wwwroot/index.html) | Build/test/run instructions, explanations, success indicators, Begin L01 link |
+| Detailed help | [GUIDE.md](GUIDE.md) | Full tool setup, app reference, validation, and progress backup/restore |
 | API | [Program.cs](../src/StudyDesk/Program.cs) | Curriculum/state reads, ticket creation/read/close/reopen, validated progress saves |
 | Persistence | [StudyStore.cs](../src/StudyDesk/StudyStore.cs) | Synchronized JSON state, temporary-file replacement, explicit write failures |
 | Models | [Models.cs](../src/StudyDesk/Models.cs) | Typed ticket, curriculum, quiz, and progress records |
@@ -353,6 +383,266 @@ work. Do not mistake these exercises for missing baseline implementation.
   official extension listing. Documentation-only change; did not install or
   enable extensions, build the app, or run runtime checks.
 
+### 2026-12-02 - Made the Program.cs location and opening action explicit
+
+- Updated C# setup step 4 with the project-relative path, Explorer navigation
+  (src > StudyDesk > Program.cs), and Ctrl+P Quick Open alternative.
+- Clarified that the existing starter file opens in the VS Code editor, not in
+  a browser or terminal, and should not be recreated.
+- Named WebApplication as the specific hover target for the language-service
+  check instead of asking the student to choose an unspecified C# symbol.
+- Documentation-only change; no build or runtime checks were needed.
+
+### 2026-12-02 - Consolidated repeated prerequisites and startup work
+
+- Made prerequisites a one-pass sequence with already-completed items skipped.
+  Moved the SDK before the C# language check and repository setup to the final
+  prerequisite, so the linked guide returns directly to app startup.
+- Removed duplicate account/plan checks, repository creation, and tool setup
+  from the startup checklist. It now contains only build/test/run, opening the
+  workbook, and beginning L01.
+- Added explicit reuse of checks just run on unchanged code and a direct L01
+  route when the app is already running; code changes still require validation.
+- Replaced the repeated README sign-in/security block with a brief reminder and
+  a link to the existing detailed access guide.
+- Updated the access guide's return path so it no longer sends students to an
+  obsolete numbered repository-setup step.
+- Documentation-only change; no builds, runtime checks, account operations, or
+  repository operations were performed.
+
+### 2026-12-02 - Made the student README compact and action-first
+
+- Replaced the 2,410-word README with a short route: get ready once, launch,
+  begin L01. Kept the preview shortcut, actual commands, expected results, and
+  read/practice/check/save cycle visible.
+- Moved the existing detailed onboarding and app reference to docs/GUIDE.md,
+  preserving the C# extension/Program.cs instructions, objective context,
+  data-safety rules, backup/restore, and maintenance details on demand.
+- Updated moved relative links and the access/repository guides' return paths
+  to the numbered readiness and launch sections of the short README.
+- Added a repository convention to keep the student entry point compact and
+  avoid duplicate prerequisite explanations.
+- Verified the README is 417 words (down from 2,410) and all 54 local file and
+  section links across the entry point and related guides resolve.
+- Documentation-only change; no app behavior changed. No build or runtime
+  checks were needed.
+
+### 2026-12-02 - Clarified the starting point before repository setup
+
+- Removed the README introduction's assumption that the student already has a
+  repository. Introduced StudyDesk as a supplied starter app and stated that
+  setup will cover creating the practice repository and getting the files.
+- Relabeled the setup link as "Get the project" so obtaining the code is an
+  explicit action before running it.
+- Documentation-only wording change; no app behavior or link targets changed.
+
+### 2026-12-02 - Added explicit return navigation to the student entry point
+
+- Added consistent "Back to START HERE" links to all six documents linked from
+  the README, including the setup sections reached through direct anchor links.
+- Access and tool help return to Step 1; completed repository setup returns to
+  Step 2. Added a one-line README hint explaining the return link.
+- Documentation-only navigation change; no application behavior changed.
+
+### 2026-12-02 - Simplified repository guidance and removed repeated account warnings
+
+- Replaced the repository guide's sandbox/privacy wording with two plain
+  sentences about practicing in your own copy and using made-up data.
+- Removed repeated employer/managed-account warnings from the README and setup
+  guides. Kept the detailed account and permission guidance in ACCESS.md and
+  preserved destination verification and sensitive-file checks before pushing.
+- Documentation-only wording change; link targets and app behavior unchanged.
+  No build or runtime checks needed.
+
+### 2026-12-02 - Replaced the confusing ZIP warning with concrete steps
+
+- Made Download ZIP an explicit setup option and explained why it differs from
+  downloading with Git, without requiring the reader to interpret "Git history."
+- Added numbered source-URL, terminal-location, new-folder, and VS Code steps.
+  Kept existing folders intact and stated that edits and saved progress do not
+  transfer automatically.
+- Reviewed the setup paths and command sequence against the surrounding guide.
+  Documentation-only change; no application behavior changed, and no build or
+  runtime checks were run.
+- Next: follow the applicable setup option, verify the personal destination,
+  and return to README startup; get transfer help first if the ZIP copy has work.
+
+### 2026-12-02 - Made first-time startup the default path
+
+- Removed the startup checklist's assumption that prerequisites, builds, and
+  tests were already complete. Added a project-files route for readers arriving
+  without a local copy.
+- Split detailed startup into open-folder, terminal, build, test, run, browser,
+  and L01 steps with expected results and a stop-on-error instruction.
+- Aligned the compact README with that first-time path and moved returning-user
+  shortcuts after the instructions instead of leading with exceptions.
+- Reviewed the command order and preserved the existing commands and port.
+  Documentation-only change; no build or runtime checks were run.
+- Next: use the first-time setup path with a learner and refine any unclear
+  instructions without pre-solving the labs.
+
+### 2026-12-02 - Located the cloned root and VS Code terminal menu
+
+- Added File > Open Folder, folder-picker selection, and the cloned folder
+  example to README and the detailed startup guide.
+- Defined the project root by its directly contained README.md, src, and
+  scripts; explicitly avoided selecting a nested source or documentation folder.
+- Located Terminal > New Terminal in VS Code's top menu bar, including its
+  overflow menu when hidden.
+- Documentation-only change; whitespace validation passed. No build or runtime
+  checks were run. Next: continue first-time startup from the cloned root.
+
+### 2026-12-02 - Explained terminal location and starting directory
+
+- Clarified that the new PowerShell terminal appears at the bottom of VS Code
+  and normally starts in the opened folder.
+- Added Get-Location, a quoted Set-Location example only for an incorrect
+  directory, and Get-ChildItem confirmation of the root's expected contents.
+- Kept startup commands at the cloned root rather than inside a source folder.
+- Documentation-only change; whitespace validation passed. No build or runtime
+  checks were run. Next: continue build/test/run from the confirmed root.
+
+### 2026-12-02 - Named the terminal prompt as the command entry point
+
+- Clarified in README that startup commands are run one at a time at the
+  terminal prompt, pressing Enter and waiting for success before the next.
+- Documentation-only wording change; no build or runtime checks were run.
+  Next: continue the existing startup sequence.
+
+### 2026-12-02 - Made the long-running web server explicit
+
+- Clarified that build and test return to the prompt, but the last startup
+  command hosts StudyDesk on a local web server at http://localhost:5080 and
+  stays running.
+- Made "Now listening" the signal to stop waiting and open the browser.
+  Leave the terminal open; Ctrl+C intentionally stops the server and app.
+- Documentation-only change; whitespace validation passed. No build or runtime
+  checks were run. Next: open the workbook once the server reports readiness.
+
+### 2026-12-02 - Explained .NET hosting without IIS
+
+- Named Kestrel as ASP.NET Core's built-in web server in both startup guides.
+  Explained that dotnet run hosts the local website without IIS or a separate
+  web-server installation.
+- Checked the explanation against the application's default WebApplication
+  setup and Project launch profile. Documentation-only change; whitespace
+  validation passed. No build or runtime checks were run.
+- Next: open the local website after the readiness message.
+
+### 2026-12-02 - Put startup expectations before the README commands
+
+- Moved the build/test/run explanation above the command block so learners
+  know before running it that the last command hosts the website using Kestrel,
+  not IIS, and does not return to the prompt.
+- Documentation-only relocation; whitespace and explanation-before-command
+  ordering checks passed. No build or runtime checks were run.
+- Next: follow the README startup sequence, then open the local workbook.
+
+### 2026-12-02 - Made the README-to-app handoff explicit
+
+- Added an explicit stop-reading-README instruction before L01, with return
+  conditions for restarting the app or using setup/reference help.
+- Mirrored the handoff above the app's Begin L01 link and explained continuing
+  through labs and resuming saved progress without returning between labs.
+- Relabeled the app's startup instructions as reference for later, not work
+  to repeat while already using the workbook.
+- Validation: dotnet build src\StudyDesk passed with zero warnings/errors;
+  all 115 isolated smoke checks passed. An HTTP check of the running home page
+  confirmed handoff text precedes Begin L01 and includes return guidance.
+  The previously shared browser page was unavailable, so no visual check ran.
+- Next: refresh the workbook page, begin L01, and follow the lab instructions.
+
+### 2026-12-02 - Grounded L01 setup in concrete places and actions
+
+- Added a first guided step explaining the workbook, VS Code/IDE, and practice
+  ticket board before asking the learner to use them.
+- Replaced the vague GitHub settings direction with the personal settings URL,
+  a clickable reading resource, expected result, and return-to-workbook action.
+  Reused the setup access check rather than requiring it again.
+- Named VS Code's Accounts menu, Copilot status, and official VS Code setup
+  reference. Removed the unnecessary C# Dev Kit requirement.
+- Reused unchanged build/test results, prohibited a duplicate app instance,
+  and gave concrete ticket, restart, source-file, and Chat instructions.
+- Preserved lab IDs, quizzes, acceptance criteria, and progress storage.
+- Validation: build passed with zero warnings/errors; all 115 isolated smoke
+  checks passed, including curriculum coverage. Whitespace check passed.
+- Next: the learner must restart the existing server and refresh the browser
+  to load the updated curriculum, which is read at application startup.
+  No learner-owned server was stopped or learner storage inspected.
+
+### 2026-12-02 - Walked beginners through GitHub settings navigation
+
+- Made the first L01 action open GitHub.com in a separate tab, sign in, and use
+  the upper-right profile menu to open personal Settings, not repository Settings.
+- Split finding Copilot, interpreting access, and returning to StudyDesk into
+  separate numbered actions. Included a direct URL when navigation labels differ
+  and retained reuse of an already-completed access check.
+- Validation: build passed with zero warnings/errors; all 115 isolated smoke
+  checks and the curriculum whitespace check passed.
+- Next: restart the server and refresh the browser to load the revised L01.
+  No learner-owned server was stopped or progress changed.
+
+### 2026-12-02 - Separated login from checking settings
+
+- Made L01 step 1 begin "Log in to GitHub" and cover only opening GitHub and
+  signing in (or keeping the correct existing sign-in).
+- Moved the profile-menu and settings navigation to step 2, explicitly after
+  login, before interpreting Copilot access.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  passed. A focused check confirmed login is step 1 and settings follow it;
+  the curriculum whitespace check passed.
+- Next: restart the server and refresh the browser to replace the old in-memory
+  curriculum. The learner's running server and progress were left untouched.
+
+### 2026-12-02 - Separated starting a lab from optional startup reference
+
+- Collapsed the app's startup commands into a native details panel labeled
+  optional reference for later, reusing existing dark-theme styles.
+- Explained before Begin L01 that the link opens a lab on the same page.
+  Removed the redundant Begin L01 instruction inside the startup reference.
+- Clarified that after completing L01, learners stay in the StudyDesk browser
+  tab and click the L02 heading in Your learning path, not in README or a doc.
+- Validation: build passed with zero warnings/errors and all 115 smoke checks
+  passed. Browser checks with intercepted synthetic state confirmed the reference
+  starts collapsed, expands, and closes, Begin L01 opens the lab, and L02 exists.
+  The test page was cleared and interception removed afterward.
+- The running server still served the old curriculum during validation; a server
+  restart is needed for the prior L01 curriculum edits. This HTML layout change
+  needs only a browser refresh. No learner progress or server process was changed.
+- Next: refresh the app to see the simpler start section and follow the lab path.
+
+### 2026-12-02 - Applied login-first instructions to the running app
+
+- Made L01 step 1 a short login-only instruction beginning "Log in to
+  github.com." Step 2 opens personal Settings and Copilot after login.
+- Confirmed that the live curriculum endpoint still served the original steps
+  despite the file edits. With explicit approval, identified and stopped only
+  the StudyDesk server on port 5080, then started the updated app.
+- Validation: build passed with zero warnings/errors; all 115 isolated smoke
+  checks and the curriculum whitespace check passed. The restarted server's
+  curriculum endpoint confirmed the exact login-first and settings-second text.
+- Left the requested server running at http://localhost:5080 in detached
+  PowerShell session studydesk-live. No learner storage was read or edited.
+- Next: refresh the browser and open L01 to see the verified updated steps.
+
+### 2026-12-02 - Shortened and formatted the first guided lab
+
+- Replaced dense L01 paragraphs with 12 focused, titled actions, totaling
+  464 words; the longest step is 59 words. Login remains first, settings second.
+- Shortened the access banner and retained account navigation, setup-result
+  reuse, ticket persistence, Chat, inline suggestions, and save instructions.
+- Added newline-aware ordered-step rendering using safe text nodes, plus
+  dark-theme step blocks, visible numbering, spacing, and readable line width.
+  Other labs' existing single-line instructions still render without titles.
+- Restarted the assistant-owned server to load the updated curriculum.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Browser checks with synthetic state verified
+  all 12 titles, login/settings order, step spacing, and no horizontal overflow
+  at 390px. Focused rendering checks verified HTML-like text remains literal
+  and single-line steps retain their content. Cleared the test page and route.
+- Next: refresh StudyDesk to see the shorter, formatted L01. The normal server
+  remains running in detached PowerShell session studydesk-live.
+
 ## How to run and validate
 
 From the repository root in PowerShell:
@@ -368,9 +658,9 @@ Do not start a second copy if the learner already has one running.
 
 Agent-owned browser-check servers used **127.0.0.1:5087** with isolated temporary
 storage and have been stopped. A stale browser tab at that address is not the
-normal student entry point. Temporary test data was cleaned up. No persistent
-server has been left running by the assistant; recheck current process state if
-needed rather than assuming a learner-owned server is absent.
+normal student entry point. Temporary test data was cleaned up. A later,
+user-approved restart left the normal app running on port 5080 in detached
+PowerShell session studydesk-live. Recheck current process state when resuming.
 
 Learner storage is excluded from Git. Do not inspect it to reconstruct study
 history; ask the learner about progress instead. This project log records

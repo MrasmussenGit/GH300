@@ -1,5 +1,7 @@
 # Access, licensing, and safe alternatives
 
+[Back to START HERE](../README.md#1-get-ready---once) - Step 1: Get ready.
+
 Sources checked December 1, 2026. Confirm availability again before paying:
 [current plans](https://docs.github.com/en/copilot/get-started/plans).
 Feature support, quotas, model choice, and policy can change.
@@ -21,6 +23,8 @@ from enabling a Copilot plan; check
 The local StudyDesk workbook itself does not require a GitHub login.
 
 ## Check your Copilot access - what to look for
+
+[Back to START HERE](../README.md#1-get-ready---once) - after this check, continue with **Tools**.
 
 **Purpose:** confirm you can use Copilot for the exercises, not configure every
 feature on the settings page.
@@ -110,10 +114,12 @@ account you will use and confirmed any required permission for personal study.
 Do not record organization names, account identifiers, or billing details in
 your evidence.
 
-**Next:** return to the README's
-[Startup checklist](../README.md#startup-checklist---do-these-steps-now),
-**step 2: Prepare your practice repository**. L01 will later verify that Copilot
-actually works in your editor; an active plan alone does not prove that.
+**Next:** [Back to START HERE](../README.md#1-get-ready---once).
+Your Copilot-access check is complete; continue with the next unfinished item,
+**Tools**. Use the linked detailed setup guide if needed.
+Do not repeat this account check in the startup checklist.
+L01 will later verify that Copilot actually works in your editor; an active
+plan alone does not prove that.
 
 ### Existing account or a new study account?
 
@@ -135,8 +141,9 @@ code in the study workspace or assume an agent cannot reach other local files.
 Review its scope, command approvals, MCP connections, and data access.
 
 For the actual create/copy/verify steps, follow
-[Set up your own StudyDesk practice repository](REPOSITORY-SETUP.md), then return
-to the README startup checklist. You do not need one repository per lab.
+[Set up your own StudyDesk practice repository](REPOSITORY-SETUP.md) at the final
+README prerequisite, then continue to the startup checklist. You do not need
+one repository per lab.
 
 ### Sign-in safety boundary
 

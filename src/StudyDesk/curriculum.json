@@ -24,18 +24,24 @@
       "title": "Orient yourself and enable Copilot",
       "duration": "30-45 min",
       "kind": "Hands-on + conceptual",
-      "access": "Local .NET 10 SDK and VS Code with C# support or Visual Studio supporting .NET 10; GitHub account and Copilot entitlement for AI steps. Free is sufficient to start.",
+      "access": ".NET 10 SDK, VS Code with C# support, and a GitHub account with Copilot access. Free is enough to start.",
       "domains": ["features", "productivity"],
       "modes": ["hands-on", "conceptual"],
       "objectives": ["Enable Copilot in the IDE.", "Trigger inline suggestions and Chat; understand commands, options, feedback, and limits.", "Accelerate learning and reduce context switching."],
       "concepts": ["Copilot assists the developer; the developer remains responsible for changes.", "An Azure subscription or Azure AI model deployment does not by itself grant a GitHub Copilot license.", "Feature availability depends on plan, client version, quota, and organization policy."],
       "steps": [
-        "Check GitHub Settings > Copilot for your actual plan and usage allowance. Record only the plan and available features, not account details.",
-        "Sign into GitHub in your IDE and enable Copilot using the current official setup instructions. In VS Code, install the Microsoft C# Dev Kit if needed.",
-        "Run dotnet build src\\StudyDesk, then powershell -ExecutionPolicy Bypass -File .\\scripts\\Smoke-Test.ps1. Run dotnet run --project src\\StudyDesk and open http://localhost:5080.",
-        "Create a synthetic ticket, close it, reopen it, restart the app, and verify it remains. Ask Chat to explain Program.cs, Models.cs, and StudyStore.cs with file references.",
-        "In a temporary C# method or scratch change, trigger an inline suggestion. Accept one useful suggestion, reject one, and inspect the resulting diff. Undo the scratch code.",
-        "Discover the chat command menu in your client. Record two available commands, where feedback can be submitted, and how you would diagnose a missing suggestion without assuming a service failure."
+        "Log in to github.com\nOpen https://github.com in a new browser tab. Click Sign in and log in with your personal GitHub account. Already signed in? Keep that account. Leave StudyDesk open.",
+        "Open your Copilot settings\nOn GitHub, click your profile picture (top right) > Settings > Copilot (left sidebar). These are personal settings, not repository settings. Shortcut: https://github.com/settings/copilot.",
+        "Confirm access\nFind your plan and active/available status near the top. Free is enough. Reuse your README setup result if already checked. Do not change billing or feature switches; get help if access is unclear. Record only the plan and access status, not account details.",
+        "Sign into Copilot in VS Code\nSwitch to VS Code, your code editor. Open Accounts (person icon, usually bottom left) > Sign in to use GitHub Copilot. Follow the browser prompts with the same account. Already signed in? Keep it. Check Copilot status in the bottom bar; use Set up Copilot in VS Code under Official reading if stuck.",
+        "Keep your setup results\nReturn to this StudyDesk tab. Reuse successful build/test results for unchanged code. Missing those checks? Follow README section 2 first. Keep the server running; do not start a second copy.",
+        "Try the ticket board\nScroll up to The app you will extend: a tiny ticket board. A ticket is a practice task. Enter Practice closing a ticket and click Add ticket. Click Close beside it, then Reopen.",
+        "Check that the ticket survives a restart\nIn the server terminal, press Ctrl+C. From the cloned root, run: dotnet run --project .\\src\\StudyDesk. Wait for Now listening on: http://localhost:5080. Refresh StudyDesk, check your ticket remains, and reopen L01.",
+        "Open Copilot Chat\nIn VS Code, press Ctrl+Shift+P and run Chat: Open Chat. Choose Ask mode if available; this exercise explains code without editing it.",
+        "Ask about the code\nUse Ctrl+P to open src\\StudyDesk\\Program.cs, Models.cs, and StudyStore.cs (all in the same folder). Attach them using Chat's Add Context (+ or paperclip). Send the Starter prompt below these steps. Check its file references, then return to StudyDesk.",
+        "Try an inline suggestion\nIn a temporary C# file, type a comment describing a simple method, then begin typing the method. Copilot may offer faint suggestion text. Accept one useful suggestion with Tab; dismiss another with Esc. Review changes in VS Code Source Control, then remove only your temporary file.",
+        "Explore Chat controls\nType / in Copilot Chat to see its command menu. Note two available commands and find the response feedback controls. For missing suggestions, check sign-in, enablement, allowance, policy, and connectivity before assuming an outage.",
+        "Save your work in this lab\nBelow, answer the Knowledge checks, choose in-progress, add brief synthetic observations, and click Save and check answers. Use completed only after meeting the Acceptance criteria. Then open L02 in this app's Your learning path section."
       ],
       "prompt": "Explain how a ticket travels from the browser through Program.cs to StudyStore.cs. Cite actual files. Do not edit anything. Identify the persistence location and the limitations of this local-only design.",
       "challenge": "Without Copilot's help, explain the complete request flow and predict what happens if a blank ticket title is submitted. Then verify your prediction.",
@@ -43,8 +49,9 @@
       "alternative": "Without a Copilot entitlement, run the app and manually trace the code. Read the setup documentation and record conceptual mode; do not claim you practiced suggestions.",
       "resources": [
         { "title": "Official exam objectives", "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300" },
+        { "title": "Personal Copilot settings (GitHub.com)", "url": "https://github.com/settings/copilot" },
         { "title": "Copilot plans", "url": "https://docs.github.com/en/copilot/get-started/plans" },
-        { "title": "Set up Copilot", "url": "https://docs.github.com/en/copilot/how-tos/set-up" }
+        { "title": "Set up Copilot in VS Code", "url": "https://code.visualstudio.com/docs/setup/copilot" }
       ],
       "questions": [
         { "prompt": "You have an Azure AI subscription but no confirmed Copilot plan. What is the next step?", "choices": ["Paste an Azure API key into the repository.", "Check the GitHub account's Copilot entitlement and sign into the IDE.", "Deploy StudyDesk to Azure first."], "answer": 1, "explanation": "GitHub Copilot entitlement and IDE sign-in are separate from owning Azure resources. No deployment or API key is needed." },

@@ -33,7 +33,18 @@ function showError(error) {
 function list(parent, heading, items, ordered = false) {
   parent.append(node("h4", heading));
   const ul = node(ordered ? "ol" : "ul");
-  items.forEach(item => ul.append(node("li", item)));
+  if (ordered) ul.className = "guided-steps";
+  items.forEach(item => {
+    const li = node("li");
+    const lines = ordered ? item.split("\n") : [item];
+    if (lines.length > 1) {
+      li.append(node("strong", lines[0]));
+      lines.slice(1).forEach(line => li.append(node("p", line)));
+    } else {
+      li.textContent = item;
+    }
+    ul.append(li);
+  });
   parent.append(ul);
 }
 

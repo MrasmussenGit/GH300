@@ -1,5 +1,7 @@
 # Set up your own StudyDesk practice repository
 
+[Back to START HERE](../README.md#1-get-ready---once) - Step 1: Get ready.
+
 ## What you are doing and why
 
 You will create **one repository for your study work under your existing personal
@@ -15,9 +17,8 @@ You do not need to create another GitHub account or an Azure resource.
 - **Push** means send those commits to your GitHub repository. It does not
   publish a running website or deploy the app.
 
-The goal is to practice without editing the course starter or employer
-repositories. A private repository controls who can see your code; it does not
-sandbox Copilot tools or make sensitive content appropriate for prompts.
+Your own copy lets you experiment without changing the course starter.
+Use made-up practice data, even in a private repository.
 
 **Already have a personal repository for this project?** Do step 1 and the
 verification in steps 5-6. If the owner and destination are correct, keep using
@@ -28,8 +29,6 @@ guide.
 
 In your browser, sign into [GitHub.com](https://github.com) with your personal
 account. Check your profile picture/account menu before creating anything.
-Do not use an employer organization or an enterprise-managed account for this
-independent exercise.
 
 You also need Git installed on your computer for these steps. In a PowerShell
 terminal, check:
@@ -42,8 +41,8 @@ If Git is missing, install [Git for Windows](https://git-scm.com/downloads/win)
 according to your device's policies, then reopen the terminal.
 
 The **starter repository** is the GitHub project from which you obtained this
-README. You will need its HTTPS clone URL only if you do not already have a
-local copy.
+README. You will need its HTTPS clone URL if you have not downloaded the files
+yet, or if you used **Download ZIP** rather than `git clone`.
 
 ## 2. Create an empty repository in your personal account
 
@@ -70,21 +69,34 @@ Choose **one** route:
 
 - **You already cloned the starter:** open that existing folder in VS Code.
   Keep any changes you have made; do not delete the folder or reclone over it.
-- **You have not cloned it:** on the starter's GitHub page, click
-  **Code > HTTPS** and copy the URL. In PowerShell, go to the parent folder where
-  you keep practice projects, then use the example commands:
+- **You used Code > Download ZIP:** keep the extracted folder unchanged.
+  A ZIP contains the files, but not the saved Git changes needed for the later
+  steps. Follow the download instructions below to get a separate working copy.
+  Your edits and saved study progress will stay in the old folder; they are not
+  transferred automatically. If you have either, get help transferring them
+  before continuing to step 4.
+- **You have not downloaded the starter:** follow the download instructions
+  below.
 
-  ```powershell
-  git clone https://github.com/STARTER-OWNER/STARTER-REPOSITORY.git GH300-Practice
-  Set-Location .\GH300-Practice
-  ```
+**Download with Git (for the ZIP and not-yet-downloaded options):**
 
-  Replace the example URL with the starter's actual URL. Open the new
-  GH300-Practice folder in VS Code.
+1. On the **starter's** GitHub page, click **Code > HTTPS** and copy the URL.
+   Do not use the empty personal repository from step 2.
+2. Open PowerShell in the folder where you keep projects, **not inside your
+   extracted ZIP folder**.
+3. Run these commands, replacing the example URL with the URL you copied:
 
-If you only downloaded a ZIP and the folder has no Git history, stop here and
-use the clone route in a **new folder**. Preserve your old folder and any work
-in it; do not overwrite it. Ask for help transferring your edits if needed.
+   ```powershell
+   git clone https://github.com/STARTER-OWNER/STARTER-REPOSITORY.git GH300-Practice
+   Set-Location .\GH300-Practice
+   ```
+
+   This creates a new folder named **GH300-Practice**. If that name is already
+   in use, choose a different name in both commands. Do not delete or overwrite
+   the existing folder.
+4. In VS Code, choose **File > Open Folder** and open the new folder.
+
+**Continue here if you already cloned the starter, or after the download above.**
 
 Open **Terminal > New Terminal** in VS Code, using PowerShell at the project
 root: the folder containing README.md, src, and scripts.
@@ -104,8 +116,8 @@ git status --short
 ```
 
 If `origin` already points to your personal practice repository, **skip the next
-two commands**. If the connections are unexpected, an employer repository is
-listed, or a connection named `starter` already exists, stop and ask for help
+two commands**. If the connections are unexpected or a connection named
+`starter` already exists, stop and ask for help
 rather than changing them blindly.
 
 For a normal clone whose `origin` still points at the course starter:
@@ -173,9 +185,8 @@ later practice branches and pull requests belong, not the course starter.
 
 Repository setup is complete. You have **not** deployed or started StudyDesk yet.
 
-Return to the README's
-[Startup checklist - do these steps now](../README.md#startup-checklist---do-these-steps-now),
-continue with **Build, test, and run**, open **http://localhost:5080**, and click
+[Back to START HERE](../README.md#2-start-the-workbook) - Step 2: Start the workbook.
+Build, test, and run, open **http://localhost:5080**, and click
 **Begin L01**. No need to repeat repository setup for every study session.
 
 ## How you will use this repository during labs
