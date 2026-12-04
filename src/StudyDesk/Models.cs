@@ -6,7 +6,8 @@ public sealed record Domain(string Id, string Title, string Weight);
 public sealed record Lab(string Id, string Title, string Duration, string Kind, string Access,
     string[] Domains, string[] Modes, string[] Objectives, string[] Concepts, string[] Steps,
     string Prompt, string Challenge, string[] Acceptance, string Alternative, Resource[] Resources,
-    Question[] Questions);
+    Question[] Questions, LabHelp? Troubleshooting = null);
+public sealed record LabHelp(string Title, string[] Steps);
 public sealed record Resource(string Title, string Url);
 public sealed record Question(string Prompt, string[] Choices, int Answer, string Explanation);
 public sealed record Ticket(Guid Id, string Title, bool Closed);

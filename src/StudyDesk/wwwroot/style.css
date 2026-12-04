@@ -53,6 +53,8 @@ summary { padding: 1rem; cursor: pointer; font-weight: 650; }
 .guided-steps > li::marker { color: var(--accent); font-weight: 650; }
 .guided-steps > li > strong { display: block; color: var(--accent); }
 .guided-steps p { margin: .35rem 0 0; }
+.guided-steps h5 { font: inherit; font-weight: 650; color: var(--accent); margin: 1rem 0 .35rem; }
+.guided-steps > li > strong + h5 { margin-top: .5rem; }
 .access { background: #302719; color: #f7d99a; border-left: 4px solid #d4a84b; padding: .75rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--background); padding: 1rem; }
 fieldset { margin: 1rem 0; border: 1px solid var(--border); border-radius: 6px; }

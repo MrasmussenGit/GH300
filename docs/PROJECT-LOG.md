@@ -2,7 +2,7 @@
 
 [Back to START HERE](../README.md).
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-03.
 
 ## Resume here
 
@@ -30,8 +30,8 @@ README and the app explicitly hand study over to the workbook: return to README
 only for startup or help, not between labs. App startup steps are later reference.
 L01 now orients the learner before account/editor tasks, identifies the exact
 settings and VS Code locations, and reuses completed startup checks.
-Its first guided action now walks through GitHub.com, the profile menu,
-personal Settings, and Copilot before explaining the expected access result.
+Its first guided actions walk through GitHub.com login, then the profile menu's
+Copilot settings item before explaining the expected access result.
 Login is explicitly the first numbered action; settings begin in step 2.
 With approval, the stale server was restarted; the live curriculum endpoint now
 verifiably serves the login-first steps on port 5080.
@@ -40,6 +40,13 @@ identifies L01 and L02 as lab headings in the app's Your learning path section.
 L01 guidance is shortened to 464 words with titled, spaced steps. Ordered
 guidance supports a title line followed by newline-separated body paragraphs,
 rendered with textContent; existing single-line steps remain supported.
+L01 includes collapsed startup-error help for locked-file/address-in-use errors:
+prefer Ctrl+C; otherwise verify the process name and project path before stopping
+only its explicit PID.
+Latest runtime handoff: the assistant-owned background server was stopped on
+2026-12-03 after it conflicted with the learner's dotnet run command. Port 5080
+was verified free. The learner should now start the app in their VS Code terminal;
+do not restart an assistant-owned background copy during this exercise.
 The next step is for the learner to
 verify their practice repository, start L01, and refine the workbook through
 actual use, not for an agent to solve remaining exercises in advance.
@@ -643,6 +650,292 @@ work. Do not mistake these exercises for missing baseline implementation.
 - Next: refresh StudyDesk to see the shorter, formatted L01. The normal server
   remains running in detached PowerShell session studydesk-live.
 
+### 2026-12-03 - Corrected the Copilot settings menu path
+
+- Updated L01 to use GitHub profile picture > Copilot settings directly in
+  that menu, replacing the unnecessary Settings/sidebar route.
+- Restarted the assistant-owned server and verified its live curriculum
+  endpoint serves the corrected instruction.
+- Validation: build passed with zero warnings/errors; all 115 isolated smoke
+  checks and whitespace checks passed.
+- Next: refresh StudyDesk and continue L01. Server remains running on port
+  5080 in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Clarified what the earlier README check means
+
+- Replaced "Reuse your README setup result" with an explicit reference to
+  checking the Copilot plan while following this project's README, explaining
+  that the same check does not need repeating.
+- Separated the billing/privacy caution into a second short paragraph.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the live curriculum includes the exact clarification.
+- Next: refresh StudyDesk and continue L01; the server remains running on
+  port 5080 in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Removed the redundant workbook-tab direction
+
+- Removed "Return to this StudyDesk tab" from L01's Keep your setup results
+  step, leaving its build/test and server guidance unchanged.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  confirmed the sentence is absent from that live curriculum step.
+- Next: refresh StudyDesk and continue L01. Server remains running on port
+  5080 in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Clarified where the ticket board is on the page
+
+- Reworded L01's ticket exercise to stay on the same page and scroll up to the
+  exact ticket-board heading above Your learning path.
+- Named the New synthetic ticket input, quoted the sample text to type, and
+  separated navigation, ticket actions, and returning to L01 into paragraphs.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the live curriculum includes the same-page and return directions.
+- Next: refresh StudyDesk and try the ticket exercise. The normal server
+  remains running in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Explained when startup checks need no further action
+
+- Replaced "Keep your setup results" and "Reuse successful build/test results"
+  with concrete Build succeeded/PASS messages and an explicit done condition.
+- Separated the missing-checks route and warning not to start a second app
+  into short paragraphs.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the live curriculum serves the rewritten instruction.
+- Next: refresh StudyDesk and continue to the ticket exercise once the setup
+  checks are complete. Server remains running in session studydesk-live.
+
+### 2026-12-03 - Removed the premature setup-check reminder from L01
+
+- Removed the startup-results step entirely rather than explaining setup jargon
+  again. The guided flow now goes from Copilot sign-in directly to the ticket
+  exercise; students already using the workbook are not sent back to setup.
+- This supersedes the earlier Keep your setup results / No need to repeat
+  startup wording iterations.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the live sign-in-to-ticket sequence and removal of the reminder.
+- Next: refresh StudyDesk and continue the guided exercise. The server remains
+  running in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Explained the purpose of trying the ticket board
+
+- Added a short purpose paragraph before ticket-board navigation: experience
+  the app as a user before asking Copilot to explain its code, then improve
+  that same board in later labs.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the live purpose paragraph precedes the exercise actions.
+- Next: refresh StudyDesk and try the ticket board. The normal server remains
+  running in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Identified the VS Code terminal used for restarting
+
+- Replaced the unexplained "server terminal" with the VS Code bottom terminal
+  used for the README's dotnet run command, identified by Now listening output.
+- Explained View > Terminal for a hidden panel, Ctrl+C before restarting,
+  and Terminal > New Terminal in the cloned root if the original terminal and
+  app were closed. If the app still runs elsewhere, obtain help stopping it
+  rather than starting a duplicate.
+- Added the purpose: verifying the ticket is saved across an app restart.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  confirmed the terminal options and restart guidance in its live curriculum.
+- Next: refresh StudyDesk. This session's app is still assistant-owned and
+  running in background session studydesk-live, not the learner's visible
+  terminal; help stop that copy before a learner-managed restart exercise.
+
+### 2026-12-03 - Put terminal restart actions in a clear order
+
+- Rewrote the restart guidance to begin with View > Terminal at the bottom of
+  VS Code, then select the original terminal or create one if none exist.
+- Distinguished running-server output from a PowerShell prompt. Explicitly
+  stated that Ctrl+C stops both app and built-in web server.
+- Added Get-Location and a quoted Set-Location example, then a browser check
+  for another running copy before starting again.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  checked the live show/stop/folder/duplicate-check/start action order.
+- Next: refresh StudyDesk. The background app remains in studydesk-live;
+  assist with stopping it before a learner-managed restart if requested.
+
+### 2026-12-03 - Shortened restart guidance into two terminal cases
+
+- Replaced the long show/stop/folder/check sequence with 137 words beginning
+  with the two requested cases: terminal still running the app, or not visible.
+  Kept the PowerShell-prompt, duplicate-copy, and saved-ticket checks concise.
+- Displayed the restart command in its own code block. Ordered guidance now
+  supports standalone backtick-wrapped code lines, rendered with textContent.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Browser checks with synthetic state verified
+  case order, the exact code block, literal HTML-like code, unchanged paragraph
+  and plain-step rendering, and no horizontal overflow at 390px.
+- Restarted the assistant-owned server with the updated curriculum, then
+  cleared the browser test page and route. Next: refresh StudyDesk.
+  Server remains running in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Removed the premature already-at-a-prompt aside
+
+- Removed "Already at a prompt? Skip Ctrl+C." from the first restart paragraph,
+  which now ends at "Wait for the PowerShell prompt."
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the removal in the live curriculum.
+- Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Located the terminal list and identified the app terminal
+
+- Explained that open terminals may be listed on the right of VS Code's
+  terminal panel, with names such as dotnet or PowerShell.
+- Replaced "select the app's terminal" with a concrete output check:
+  Now listening on http://localhost:5080 without a command prompt.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the terminal-list guidance in the live curriculum.
+- Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Removed vague background-copy help wording
+
+- Removed "App still running elsewhere? Get help stopping that copy first."
+  from the restart exercise. The new-terminal instruction now leads directly
+  into the command, without an unexplained help detour.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the removal in its live curriculum.
+- Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Added optional already-running troubleshooting
+
+- Added a short restart-step warning for StudyDesk file locks or address-in-use
+  errors, pointing to collapsed help below the Guided lab steps.
+- Added optional typed lab troubleshooting content. Labs without help retain
+  their existing layout; no progress or ticket contracts changed.
+- Help prefers Ctrl+C, obtains the PID from the error or port 5080, verifies
+  StudyDesk's process name and executable path in the cloned project, and only
+  then demonstrates Stop-Process -Id with a clearly replaceable example PID.
+  It explicitly forbids stopping all dotnet/StudyDesk processes by name.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Browser checks with synthetic state verified
+  collapsed/expanded help, four code blocks, verification-before-stop guidance,
+  no help on L02, and no horizontal overflow at 390px. No tutorial stop command
+  was executed; the test page and route were cleared afterward.
+- Restarted the assistant-owned server. Next: refresh StudyDesk and expand
+  Startup error: app already running? only when needed. The server remains
+  running in detached PowerShell session studydesk-live.
+
+### 2026-12-03 - Clarified command location and opening troubleshooting
+
+- Adopted "At the prompt, navigate to your cloned folder and run."
+- Replaced the vague open-help direction with explicit same-page scrolling
+  past the numbered Guided lab steps, then clicking the troubleshooting heading
+  to expand it before retrying.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  confirmed both wording changes in its live curriculum.
+- Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Connected terminal visibility, folder, and prompt instructions
+
+- Replaced the disconnected no-terminal/prompt wording with explicit transitions:
+  reveal the bottom terminal panel, navigate to the cloned root, then enter the
+  command at the PowerShell prompt in that folder.
+- Identified the root by README.md, src, and scripts, and retained terminal-list
+  identification and stopping the running app before restarting.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the terminal/directory/prompt sequence in the live curriculum.
+- Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Separated the no-terminal case onto its own paragraph
+
+- Moved "If the panel has no terminals" to a separate paragraph rather than
+  appending it to the running-terminal/Ctrl+C instructions. Folder navigation
+  and command entry follow as their own paragraphs.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified separate browser paragraphs in order using synthetic state.
+  Cleared the test page and route afterward.
+- Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Added a quick restart route above the beginner walkthrough
+
+- Added Quick version at the top of the ticket-restart step: Ctrl+C in the
+  app's terminal, run again from the cloned root, wait for readiness, refresh,
+  verify the saved ticket, and continue without repeating the detailed route.
+- Labeled the full walkthrough Detailed instructions (if needed).
+- Added safe standalone bold-line rendering as step subheadings, using shared
+  dark-theme colors and spacing. Existing text and command rendering remain.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Browser checks with synthetic state verified
+  heading order, a complete quick route, literal HTML-like headings/code,
+  unchanged plain steps, and no horizontal overflow at 390px.
+- Restarted the assistant-owned server and cleared the browser test page/route.
+  Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Named the terminal, browser page, and next L01 action
+
+- Updated the quick route to navigate in the terminal to the project root and
+  run the single-quoted command, excluding those explanatory quotes when typing.
+- Replaced "refresh the workbook" with "refresh the StudyDesk app page in your
+  browser" in both restart routes.
+- Named Open Copilot Chat as the next step within L01. L02 follows completion
+  and saving of L01, not the midpoint ticket-restart exercise.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Restarted the assistant-owned server and
+  verified the quoted command, page name, and next-step wording live.
+- Next: refresh StudyDesk. Server remains running in studydesk-live.
+
+### 2026-12-03 - Returned app startup control to the learner's terminal
+
+- Investigated the learner's startup error and confirmed an existing StudyDesk
+  process was listening on port 5080 and serving HTTP 200.
+- Stopped only the assistant-owned studydesk-live process tree, then verified
+  port 5080 has no listener. No learner process or saved storage was touched.
+- Did not restart a background copy: the learner needs the visible dotnet run
+  terminal for the guided Ctrl+C/restart exercise.
+- Validation: port availability verified directly. No code change or new build
+  or smoke run was needed for this runtime handoff.
+- Next: the learner runs dotnet run --project .\src\StudyDesk in their VS Code
+  PowerShell terminal, then refreshes the app page.
+
+### 2026-12-03 - Made the Chat-opening instruction menu-first
+
+- Changed L01's main Chat instruction to VS Code's View > Chat menu, explained
+  that the panel normally opens on the right, and said an already-visible
+  panel means the learner can continue.
+- Kept the Command Palette route as an explicitly optional alternative.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Verified menu-first ordering and the
+  already-open guidance in the saved curriculum.
+- Left the learner-owned server untouched. Next: restart it with Ctrl+C and
+  dotnet run --project .\src\StudyDesk, then refresh to load the updated text.
+
+### 2026-12-03 - Explained lab status badges and saving partial progress
+
+- Added visible guidance above the lab list explaining that badges show saved
+  progress, and opening a lab does not change not-started.
+- Named the bottom-of-lab Status control, in-progress selection, note field,
+  and Save and check answers button. Clarified partial work and unanswered
+  questions can be saved.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Browser checks with synthetic state verified
+  the instructions above the list and unchanged badge when L01 opens.
+  Cleared the test page and route; no learner progress was read or saved.
+- Next: refresh the app to see the guidance; no server restart is needed for
+  this HTML-only change. The learner-owned server was left running untouched.
+
+### 2026-12-03 - Clarified what the exam-objectives list describes
+
+- Renamed the shared lab heading to This lab covers these exam objectives.
+  Objective content and curriculum mapping remain unchanged.
+- Validation: build passed with zero warnings/errors; all 115 smoke checks
+  and whitespace checks passed. Browser checks with synthetic state confirmed
+  the heading in all ten labs; cleared the test page and route afterward.
+- Next: refresh the app. No server restart is needed; the learner-owned server
+  was left running untouched.
+
 ## How to run and validate
 
 From the repository root in PowerShell:
@@ -658,9 +951,10 @@ Do not start a second copy if the learner already has one running.
 
 Agent-owned browser-check servers used **127.0.0.1:5087** with isolated temporary
 storage and have been stopped. A stale browser tab at that address is not the
-normal student entry point. Temporary test data was cleaned up. A later,
-user-approved restart left the normal app running on port 5080 in detached
-PowerShell session studydesk-live. Recheck current process state when resuming.
+normal student entry point. Temporary test data was cleaned up. The later
+assistant-owned studydesk-live server on port 5080 was stopped after a conflict
+with the learner's startup command. Port 5080 was verified free; the learner
+should start the app in their VS Code terminal. Recheck state when resuming.
 
 Learner storage is excluded from Git. Do not inspect it to reconstruct study
 history; ask the learner about progress instead. This project log records

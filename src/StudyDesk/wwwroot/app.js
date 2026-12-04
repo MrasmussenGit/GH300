@@ -39,7 +39,17 @@ function list(parent, heading, items, ordered = false) {
     const lines = ordered ? item.split("\n") : [item];
     if (lines.length > 1) {
       li.append(node("strong", lines[0]));
-      lines.slice(1).forEach(line => li.append(node("p", line)));
+      lines.slice(1).forEach(line => {
+        if (line.length > 4 && line.startsWith("**") && line.endsWith("**")) {
+          li.append(node("h5", line.slice(2, -2)));
+        } else if (line.length > 2 && line.startsWith("`") && line.endsWith("`")) {
+          const pre = node("pre");
+          pre.append(node("code", line.slice(1, -1)));
+          li.append(pre);
+        } else {
+          li.append(node("p", line));
+        }
+      });
     } else {
       li.textContent = item;
     }
@@ -102,9 +112,17 @@ function renderLabs() {
     details.append(summary);
     const body = node("div", undefined, "lab-body");
     body.append(node("p", `${lab.kind} | ${lab.access}`, "access"));
-    list(body, "Exam objectives", lab.objectives);
+    list(body, "This lab covers these exam objectives", lab.objectives);
     list(body, "Concepts to explain (not proven by running the app)", lab.concepts);
     list(body, "Guided lab", lab.steps, true);
+    if (lab.troubleshooting) {
+      const help = node("details");
+      help.append(node("summary", lab.troubleshooting.title));
+      const content = node("div", undefined, "lab-body");
+      list(content, "Stop only your existing StudyDesk copy", lab.troubleshooting.steps, true);
+      help.append(content);
+      body.append(help);
+    }
     body.append(node("h4", "Starter prompt"), node("pre", lab.prompt),
       node("h4", "Independent challenge"), node("p", lab.challenge));
     list(body, "Acceptance criteria / evidence", lab.acceptance);
